@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operační systémy a Linux</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+<style>
+pre.k{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.6;overflow-x:auto;margin:8px 0;font-size:.92rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.pozor{border-left:3px solid var(--warn);background:var(--warn-soft);padding:8px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+@media(max-width:600px){pre.k{white-space:pre-wrap;font-size:.84rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/zit-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="0002-internet-site.html">← předchozí</a> · <a href="../index.html">Rozcestník</a></nav>
+<header class="lesson">
+<div class="kicker">ZIT · přednáška 4 · OS a příkazová řádka</div>
+<h1>Operační systémy a Linux</h1>
+<p class="lede">Asi 25 minut. Co dělá operační systém, čím je zvláštní Linux a hlavně příkazy v terminálu.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> přečíst příkaz v shellu, převést práva rwx na číslo a poznat, co udělá &gt;, &gt;&gt;, | nebo &amp;&amp;.</p>
+<h2>1. Co je operační systém</h2>
+<p><b>Operační systém (OS)</b> je základní software, který řídí počítač. Je to <b>prostředník</b> mezi hardwarem (procesor, paměť, disk), aplikacemi a uživatelem.</p>
+<p>Hlavní funkce: správa zdrojů (HW), řízení procesů, správa paměti, souborový systém, uživatelské rozhraní, zabezpečení.</p>
+
+<h2>2. Historie v letopočtech</h2>
+<table>
+<tr><th>Rok</th><th>Systém</th><th>Rok</th><th>Systém</th></tr>
+<tr><td>1969</td><td><b>UNIX</b> (Bell Labs)</td><td>1991</td><td><b>Linux</b> (Linus Torvalds)</td></tr>
+<tr><td>1973</td><td>první GUI (Xerox)</td><td>1992</td><td>Windows 3.1</td></tr>
+<tr><td>1981</td><td>MS-DOS</td><td>1993</td><td>Windows NT</td></tr>
+<tr><td>1984</td><td>System 1 (Apple)</td><td>2007</td><td>iOS</td></tr>
+<tr><td>1985</td><td>Windows 1.0</td><td>2008</td><td>Android (Google)</td></tr>
+</table>
+<p>Vývoj: 1950 bez OS (děrné štítky) → 1960 <b>dávkové zpracování</b> (úlohy bez interakce) → 1970 multitasking a první GUI → 1980 osobní počítače → 1990 internet a multimédia → 2000+ mobily.</p>
+
+<h2>3. Druhy OS a jádra</h2>
+<p>OS se dělí podle mnoha hledisek: textové/grafické, jedno/víceuživatelské, jedno/víceúlohové, desktop/server/mobil/vestavěné, real-time. Nejdůležitější je <b>jádro (kernel)</b>:</p>
+<table>
+<tr><th>Systém</th><th>Jádro</th><th>Typické vlastnosti</th></tr>
+<tr><td>Windows</td><td>hybridní</td><td>proprietární, hodně aplikací</td></tr>
+<tr><td>macOS</td><td>hybridní, založený na UNIXu</td><td>uzavřený, svázaný s HW Apple</td></tr>
+<tr><td>Linux</td><td><b>monolitické</b></td><td>otevřený, servery a cloud</td></tr>
+</table>
+<p>Monolitické jádro = všechny základní služby běží v jádře (Linux ho rozšiřuje moduly, třeba ovladači).</p>
+
+<h2>4. Pojmy</h2>
+<ul>
+<li><b>Proces</b> = běžící program v paměti. Má kód, data, stav a <b>vlastní paměť</b>, procesy jsou od sebe oddělené.</li>
+<li><b>Vlákno</b> = menší jednotka běhu <b>uvnitř procesu</b>. Vlákna jednoho procesu <b>sdílejí</b> jeho zdroje.</li>
+<li><b>Multitasking</b> = víc procesů „současně“. Plánovač přepíná procesor mezi procesy. <b>Preemptivní</b> = o přepnutí rozhoduje OS, ne program.</li>
+<li><b>Souborový systém</b> = jak jsou data na disku uložena: FAT32, NTFS, exFAT, <b>ext4</b> (Linux), APFS (Apple).</li>
+<li><b>Ovladač</b> = software, přes který OS mluví s konkrétním zařízením.</li>
+<li><b>Bootování</b> = start počítače: test HW → firmware <b>BIOS/UEFI</b> → <b>bootloader</b> spustí jádro → konfigurace → přihlášení.</li>
+</ul>
+
+<h2>5. Linux</h2>
+<ul>
+<li>Inspirace UNIXem; 1991 verze 0.01 jádra.</li>
+<li><b>Linux je jen jádro.</b> Spolu s projektem GNU (kompilátor, shell, nástroje) vzniká celý OS <b>GNU/Linux</b>.</li>
+<li><b>Distribuce</b> = hotový systém s tímto jádrem: Ubuntu, Debian, Fedora.</li>
+<li>Běží na <b>100 % superpočítačů TOP500</b>, na serverech, v Androidu, v IoT.</li>
+<li>2026 verze 7: v jádře se kromě C používá i <b>Rust</b>.</li>
+<li>Vlastnosti: monolitický, víceuživatelský, multitasking, <b>„všechno je soubor“</b>, multiplatformní.</li>
+</ul>
+
+<h2>6. Shell</h2>
+<p><b>Shell</b> je program, který čte tvoje příkazy a předává je systému. Je to <b>CLI</b> (Command Line Interface). Druhy: <b>sh</b> (původní UNIX), <b>bash</b> (nejčastější výchozí), zsh, fish, csh.</p>
+<pre class="k">příkaz [volby] [argumenty]
+ls     -la      /home</pre>
+<p>Krátké volby mají jednu pomlčku (<code>-l</code>), dlouhé dvě (<code>--help</code>).</p>
+
+<h2>7. Adresáře a soubory</h2>
+<table>
+<tr><th>Příkaz</th><th>Co dělá</th></tr>
+<tr><td><code>pwd</code></td><td>vypíše, kde právě jsem (Print Working Directory)</td></tr>
+<tr><td><code>cd</code></td><td>přesun; <code>cd</code> bez parametru = domů (<code>~</code>), <code>cd ..</code> = o úroveň výš, <code>cd /</code> = kořen</td></tr>
+<tr><td><code>mkdir</code>, <code>rmdir</code></td><td>vytvoří / smaže (prázdný) adresář</td></tr>
+<tr><td><code>ls -la</code></td><td>seznam souborů včetně skrytých (začínají tečkou) a s podrobnostmi</td></tr>
+<tr><td><code>cp</code>, <code>mv</code>, <code>rm</code></td><td>kopírování, přesun <b>i přejmenování</b>, smazání</td></tr>
+<tr><td><code>cat</code>, <code>less</code></td><td>vypíše obsah / prohlížeč po stránkách</td></tr>
+<tr><td><code>head</code>, <code>tail</code></td><td>začátek / konec souboru (<code>-n 1</code> = jeden řádek)</td></tr>
+<tr><td><code>grep</code></td><td>hledá text v souboru, vrací <b>řádky</b>, které ho obsahují (umí regulární výrazy)</td></tr>
+<tr><td><code>echo</code>, <code>sort</code></td><td>vypíše text / setřídí řádky</td></tr>
+<tr><td><code>vi</code>, <code>nano</code></td><td>textové editory</td></tr>
+</table>
+<p>Cesta: <b>absolutní</b> začíná <code>/</code> (od kořene), <b>relativní</b> od místa, kde jsem. Zástupné znaky: <code>*</code> = cokoliv, <code>?</code> = jeden znak, <code>[abc]</code> = jeden z výčtu.</p>
+
+<h2>8. Práva: rwx a čísla</h2>
+<p>Každý soubor má práva pro tři skupiny: <b>vlastník</b>, <b>skupina</b>, <b>ostatní</b>. Každá skupina má tři písmena: <b>r</b> čtení, <b>w</b> zápis, <b>x</b> spuštění.</p>
+<p>Na číslo: <b>r = 4, w = 2, x = 1</b>, v každé trojici sečti.</p>
+<pre class="k">rwx  r-x  r--
+4+2+1 4+0+1 4+0+0
+  7    5    4      → 754</pre>
+<p>Malý příklad: <code>rw-r--r--</code> = 6, 4, 4 = <b>644</b>. Příkazy: <code>chmod</code> (práva), <code>chown</code> (vlastník), <code>chgrp</code> (skupina). <code>chmod u+x soubor</code> přidá vlastníkovi právo spuštění.</p>
+
+<h2>9. Přesměrování a řetězení</h2>
+<p>Každý proces má 3 proudy: <b>stdin (0)</b> vstup, <b>stdout (1)</b> normální výstup, <b>stderr (2)</b> chyby.</p>
+<table>
+<tr><th>Znak</th><th>Význam</th><th>Příklad</th></tr>
+<tr><td><code>&gt;</code></td><td>výstup do souboru, <b>přepíše</b> ho</td><td><code>ls &gt; seznam.txt</code></td></tr>
+<tr><td><code>&gt;&gt;</code></td><td>výstup na <b>konec</b> souboru</td><td><code>echo "řádek" &gt;&gt; seznam.txt</code></td></tr>
+<tr><td><code>&lt;</code></td><td>vstup ze souboru</td><td><code>sort &lt; seznam.txt</code></td></tr>
+<tr><td><code>2&gt;</code></td><td>jen chyby do souboru</td><td><code>ls /neni 2&gt; chyba.txt</code></td></tr>
+<tr><td><code>&amp;&gt;</code></td><td>výstup i chyby</td><td><code>ls /neni &amp;&gt; vse.txt</code></td></tr>
+<tr><td><code>;</code></td><td>jeden po druhém, vždy</td><td><code>echo a ; echo b</code></td></tr>
+<tr><td><code>&amp;&amp;</code></td><td>druhý jen když první <b>uspěl</b></td><td><code>mkdir novy &amp;&amp; cd novy</code></td></tr>
+<tr><td><code>||</code></td><td>druhý jen když první <b>selhal</b></td><td><code>cd neni || echo "nenalezen"</code></td></tr>
+<tr><td><code>|</code></td><td>roura: výstup jednoho je vstup dalšího</td><td><code>ps aux | grep firefox</code></td></tr>
+<tr><td><code>&amp;</code></td><td>spustí na pozadí</td><td><code>sleep 60 &amp;</code></td></tr>
+</table>
+
+<h2>10. Další příkazy</h2>
+<table>
+<tr><th>Příkaz</th><th>Co dělá</th></tr>
+<tr><td><code>man</code>, <code>--help</code></td><td>nápověda k příkazu</td></tr>
+<tr><td><code>ps aux</code>, <code>top</code>, <code>htop</code></td><td>běžící procesy</td></tr>
+<tr><td><code>kill</code></td><td>pošle procesu signál (ukončí ho)</td></tr>
+<tr><td><code>sudo</code></td><td>spustí jeden příkaz jako superuživatel (root)</td></tr>
+<tr><td><code>whoami</code>, <code>id</code></td><td>kdo jsem / informace o uživateli</td></tr>
+<tr><td><code>fg</code>, <code>bg</code>, <code>jobs</code></td><td>úlohy na popředí / pozadí / seznam</td></tr>
+<tr><td><code>lsblk</code>, <code>mount</code>, <code>umount</code></td><td>disky; připojení / odpojení do adresáře</td></tr>
+<tr><td><code>ip addr</code> (<code>ifconfig</code>)</td><td>síťová rozhraní a IP adresy</td></tr>
+<tr><td><code>wget</code>, <code>curl</code></td><td>stáhnou obsah z URL</td></tr>
+<tr><td><code>shutdown</code></td><td>vypnutí nebo restart</td></tr>
+<tr><td>Ctrl+C / Ctrl+Z</td><td>ukončí / pozastaví běžící program</td></tr>
+</table>
+
+<h2>Procvič</h2>
+<p>Klikni na odpověď, hned uvidíš, jestli je správně a proč.</p>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> přednáška Operační systémy, Linux (LMS, ZIT).</p>
+<p><b>Další:</b> <a href="0004-git.html">Git a verzovací systémy</a></p>
+</footer>
+</main>
+<script src="../assets/quiz.js?v=1"></script>
+<script src="../assets/otazky.js?v=1"></script>
+<script>Quiz.mount("q",OTAZKY.linux);</script>
+</body>
+</html>

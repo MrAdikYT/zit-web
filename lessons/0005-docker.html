@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontejnerizace a Docker</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+<style>
+pre.k{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.6;overflow-x:auto;margin:8px 0;font-size:.92rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.pozor{border-left:3px solid var(--warn);background:var(--warn-soft);padding:8px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+@media(max-width:600px){pre.k{white-space:pre-wrap;font-size:.84rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/zit-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="0004-git.html">← předchozí</a> · <a href="../index.html">Rozcestník</a></nav>
+<header class="lesson">
+<div class="kicker">ZIT · přednáška 6 · kontejnery</div>
+<h1>Kontejnerizace a Docker</h1>
+<p class="lede">Asi 25 minut. Proč kontejnery, rozdíl proti virtuálnímu stroji, Dockerfile, image, kontejner, porty, data a Compose.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> vysvětlit rozdíl image a kontejneru, přečíst Dockerfile a příkaz docker run -d -p 8080:80, a vědět, kam patří hesla.</p>
+<h2>1. Proč kontejnery</h2>
+<p>Vývojář má Windows 11 a Python 3.12, testovací server Ubuntu a Python 3.10, produkce Debian a Python 3.8. Aplikace na každém stroji běží jinak. <b>Řešení:</b> zabalit aplikaci i s celým prostředím do jednoho přenositelného balíku, <b>kontejneru</b>. Pak běží všude stejně.</p>
+
+<h2>2. Od serveru ke kontejneru</h2>
+<ul>
+<li><b>Fyzický server</b>: jeden stroj, jeden OS, aplikace.</li>
+<li><b>Virtuální stroj (VM)</b>: <b>hypervisor</b> rozdělí hardware a každý VM má <b>celý vlastní OS</b>.</li>
+<li><b>Kontejnery</b>: všechny <b>sdílejí jádro</b> hostitelského OS.</li>
+</ul>
+<table>
+<tr><th>Rok</th><th>1979</th><th>2000</th><th>2008</th><th>2013</th><th>2014</th><th>2015</th></tr>
+<tr><td>Co</td><td>chroot</td><td>FreeBSD jails</td><td>LXC</td><td><b>Docker</b></td><td>Kubernetes</td><td>standard OCI</td></tr>
+</table>
+
+<h2>3. Kontejner vs. virtuální stroj</h2>
+<p><b>Kontejner</b> = izolovaný proces s vlastním pohledem na soubory, síť a procesy. Obsahuje aplikaci a vše, co potřebuje (runtime, knihovny, konfigurace), ale <b>nemá vlastní jádro</b>.</p>
+<table>
+<tr><th></th><th>Virtuální stroj</th><th>Kontejner</th></tr>
+<tr><td>Virtualizuje</td><td>hardware</td><td>operační systém</td></tr>
+<tr><td>Velikost</td><td>až desítky GB</td><td>jednotky až stovky MB</td></tr>
+<tr><td>Start</td><td>desítky sekund až minuty</td><td>sekundy</td></tr>
+<tr><td>Izolace</td><td>silná, vlastní jádro</td><td>slabší, sdílené jádro</td></tr>
+<tr><td>Jiný OS než hostitel</td><td>ano</td><td>ne (linuxový kontejner chce linuxové jádro)</td></tr>
+</table>
+<p>Na Windows a macOS dodá linuxové jádro malý virtuální stroj (WSL 2). V cloudu běží kontejnery nejčastěji uvnitř VM.</p>
+
+<h2>4. Recept, šablona, běžící věc</h2>
+<pre class="k">Dockerfile ──build──▶ image ──push──▶ registry ──pull──▶ image ──run──▶ kontejner
+ (recept)           (šablona)        (sklad)                         (běžící instance)</pre>
+<p>Podobně jako <b>třída a objekty</b>: z jednoho image může běžet libovolně mnoho kontejnerů.</p>
+
+<h2>5. Dockerfile</h2>
+<pre class="k">FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+EXPOSE 5000
+CMD ["python", "app.py"]</pre>
+<table>
+<tr><th>Instrukce</th><th>Význam</th></tr>
+<tr><td><code>FROM</code></td><td>z jakého základního image vycházím</td></tr>
+<tr><td><code>WORKDIR</code></td><td>pracovní adresář v kontejneru</td></tr>
+<tr><td><code>COPY</code></td><td>zkopíruje soubory z mého disku (z build contextu)</td></tr>
+<tr><td><code>RUN</code></td><td>příkaz <b>při sestavení</b> image (ne při startu)</td></tr>
+<tr><td><code>EXPOSE</code></td><td>na jakém portu aplikace poslouchá</td></tr>
+<tr><td><code>CMD</code></td><td>co se spustí <b>při startu</b> kontejneru</td></tr>
+</table>
+<p>Sestavení: <code>docker build -t moje-app:1.0 .</code> Tečka na konci je <b>build context</b> (složka, kterou COPY vidí).</p>
+<p><b>.dockerignore</b> funguje jako .gitignore: vyloučené soubory (.git, node_modules, .env) se do buildu vůbec nepošlou. Rychlejší build, menší image, žádná hesla v image.</p>
+
+<h2>6. Vrstvy a cache</h2>
+<p>Image je sada <b>vrstev</b>, každá instrukce = vrstva. Když změníš jen <code>app.py</code>, vrstvy nad <code>COPY . .</code> se vezmou z cache a znovu se staví jen ty pod ní. Proto: <b>co se mění zřídka, nahoru; kód aplikace co nejníž.</b></p>
+<p>Při <code>pull</code> se stahují jen vrstvy, které ještě nemáš.</p>
+
+<h2>7. Registry a jména</h2>
+<pre class="k">ghcr.io / novak / zit-demo : 1.0
+registry  uživatel  název     tag</pre>
+<p>Bez registry se použije Docker Hub: <code>nginx</code> = <code>docker.io/library/nginx:latest</code>.</p>
+
+<h2>8. Kontejner: příkazy</h2>
+<table>
+<tr><th>Příkaz</th><th>Co dělá</th></tr>
+<tr><td><code>docker run -d --name web nginx</code></td><td>vytvoří a spustí kontejner na pozadí (<code>-d</code>)</td></tr>
+<tr><td><code>docker ps</code> / <code>docker ps -a</code></td><td>běžící / všechny kontejnery</td></tr>
+<tr><td><code>docker logs web</code></td><td>výstup aplikace</td></tr>
+<tr><td><code>docker exec -it web sh</code></td><td>shell uvnitř běžícího kontejneru</td></tr>
+<tr><td><code>docker stop web</code> / <code>start web</code></td><td>zastaví / znovu spustí</td></tr>
+<tr><td><code>docker rm web</code></td><td>smaže <b>kontejner</b></td></tr>
+<tr><td><code>docker rmi nginx</code></td><td>smaže <b>image</b></td></tr>
+</table>
+<p class="pozor"><b>Kontejner je dočasný.</b> Po smazání zmizí vše, co se zapsalo dovnitř. Data, která mají přežít, patří do <b>volume</b>.</p>
+
+<h2>9. Data a porty</h2>
+<ul>
+<li><b>Volume</b>: spravuje ho Docker, pro data aplikací (databáze): <code>-v dbdata:/var/lib/postgresql/data</code></li>
+<li><b>Bind mount</b>: konkrétní složka hostitele, typicky při vývoji: <code>-v "$(pwd)/src:/app"</code></li>
+<li><b>Porty</b>: <code>-p 8080:80</code> = port <b>hostitele</b> 8080 : port <b>v kontejneru</b> 80. V prohlížeči tedy otevřeš localhost:8080.</li>
+<li>Kontejnery ve stejné síti se najdou <b>podle jména</b> (web se připojí na <code>db:5432</code>).</li>
+</ul>
+
+<h2>10. Docker Compose</h2>
+<p>Celá aplikace (web + databáze) v jednom souboru <code>compose.yaml</code> a jedním příkazem:</p>
+<table>
+<tr><td><code>docker compose up -d</code></td><td>sestaví a spustí vše</td></tr>
+<tr><td><code>docker compose ps</code></td><td>stav služeb</td></tr>
+<tr><td><code>docker compose logs -f</code></td><td>logy všech služeb průběžně</td></tr>
+<tr><td><code>docker compose down</code></td><td>zastaví a smaže kontejnery</td></tr>
+<tr><td><code>docker compose down -v</code></td><td>smaže i volumes, <b>tím i data</b></td></tr>
+</table>
+
+<h2>11. Build vs. běh, hesla</h2>
+<ul>
+<li><b>Při buildu</b> (zapeče se natrvalo do image): COPY, FROM, RUN, <b>ARG</b> (parametry buildu, <b>viditelné v historii</b>).</li>
+<li><b>Při běhu</b> (liší se podle prostředí): <code>-e</code>, <code>env_file</code>, <b>secrets</b> (soubory v <code>/run/secrets</code>), volumes, porty.</li>
+<li><b>Hesla nikdy přes COPY ani ARG.</b> Zůstanou v image, i když je v další vrstvě smažeš.</li>
+<li><code>.env</code> nepatří do Gitu; do Gitu jen vzor <code>.env.example</code>.</li>
+</ul>
+
+<h2>12. Architektura, Swarm, Kubernetes</h2>
+<p>Řetěz: <b>docker CLI</b> → <b>dockerd</b> (Docker Engine) → <b>containerd</b> (životní cyklus) → <b>runc</b> (proces s namespaces a cgroups). Image staví <b>BuildKit</b>. Kdo smí na <code>docker.sock</code>, má prakticky práva roota.</p>
+<table>
+<tr><th></th><th>Docker + Compose</th><th>Docker Swarm</th><th>Kubernetes</th></tr>
+<tr><td>Rozsah</td><td>jeden stroj</td><td>cluster</td><td>cluster, klidně tisíce uzlů</td></tr>
+<tr><td>Škálování</td><td>ručně</td><td><code>docker service scale</code></td><td>i automaticky</td></tr>
+<tr><td>Náročnost</td><td>nízká</td><td>střední</td><td>vysoká</td></tr>
+<tr><td>Použití</td><td>vývoj, menší servery</td><td>menší clustery</td><td>produkce ve velkém</td></tr>
+</table>
+<p>Swarm je součást Docker Engine (<code>docker swarm init</code>), uzly jsou <b>manager</b> a <b>worker</b>, služba má <b>repliky</b>, <b>stack</b> = compose.yaml nasazený do clusteru.</p>
+
+<h2>13. Bezpečnost a dobré praxe</h2>
+<ul>
+<li>oficiální nebo ověřené image, konkrétní verze místo <code>latest</code></li>
+<li>nespouštět jako root (instrukce <code>USER</code>)</li>
+<li>skenovat zranitelnosti (Trivy, Docker Scout)</li>
+<li><b>multi-stage build</b> = menší image bez nástrojů pro sestavení</li>
+<li>jeden kontejner = jedna služba, data do volumes</li>
+</ul>
+
+<h2>Procvič</h2>
+<p>Klikni na odpověď, hned uvidíš, jestli je správně a proč.</p>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> přednáška Kontejnerizace a Docker (LMS, ZIT).</p>
+<p><b>Další:</b> <a href="0006-web-http.html">Webové technologie a HTTP</a></p>
+</footer>
+</main>
+<script src="../assets/quiz.js?v=1"></script>
+<script src="../assets/otazky.js?v=1"></script>
+<script>Quiz.mount("q",OTAZKY.docker);</script>
+</body>
+</html>

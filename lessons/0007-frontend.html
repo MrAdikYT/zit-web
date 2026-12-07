@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tvorba webového frontendu</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+<style>
+pre.k{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.6;overflow-x:auto;margin:8px 0;font-size:.92rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.pozor{border-left:3px solid var(--warn);background:var(--warn-soft);padding:8px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+@media(max-width:600px){pre.k{white-space:pre-wrap;font-size:.84rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/zit-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="0006-web-http.html">← předchozí</a> · <a href="../index.html">Rozcestník</a></nav>
+<header class="lesson">
+<div class="kicker">ZIT · přednáška 8 · HTML, CSS, JavaScript</div>
+<h1>Tvorba webového frontendu</h1>
+<p class="lede">Asi 30 minut. Tři vrstvy stránky, HTML a sémantika, CSS selektory, specificita, box model, rozvržení, JavaScript a frameworky.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> spočítat šířku boxu, poznat silnější selektor, vysvětlit var/let/const a pořadí výpisu v event loopu.</p>
+<h2>1. Tři vrstvy stránky</h2>
+<table>
+<tr><th>Vrstva</th><th>Otázka</th><th>Příklad</th></tr>
+<tr><td><b>HTML</b></td><td>co na stránce <b>je</b> (struktura)</td><td>nadpis, odstavec, odkaz, formulář</td></tr>
+<tr><td><b>CSS</b></td><td>jak to <b>vypadá</b></td><td>barvy, písmo, rozvržení, mobil</td></tr>
+<tr><td><b>JavaScript</b></td><td>co to <b>dělá</b></td><td>reakce na klik, načtení dat</td></tr>
+</table>
+<p>Prohlížeč: HTML → parsování → <b>DOM</b> + <b>CSSOM</b> → render tree → <b>layout</b> (rozměry) → <b>paint</b> (pixely).</p>
+<table>
+<tr><th>Technologie</th><th>Kdo standardizuje</th><th>Verze</th></tr>
+<tr><td>HTML, DOM</td><td><b>WHATWG</b> (Apple, Google, Mozilla, Microsoft)</td><td>Living Standard, bez čísel</td></tr>
+<tr><td>CSS</td><td><b>W3C</b></td><td>moduly, žádné „CSS 4“</td></tr>
+<tr><td>JavaScript</td><td><b>Ecma, komise TC39</b></td><td>každý rok: ES2015 … ES2026</td></tr>
+<tr><td>Přístupnost</td><td>W3C WAI</td><td>WCAG 2.2, úroveň AA</td></tr>
+</table>
+<p>Podporu funkce ověříš přes <b>Baseline</b> (MDN) nebo <b>caniuse.com</b>.</p>
+
+<h2>2. HTML: historie a HTML5</h2>
+<p>1986 SGML → 1990–91 <b>HTML</b> (Berners-Lee, CERN) → 1999 HTML 4.01 (vzhled do CSS) → 2000 XHTML (přísná XML syntaxe, neujalo se) → 2004 WHATWG → <b>2014 HTML5</b> → 2019 Living Standard.</p>
+<p>HTML5 přineslo: <code>&lt;!DOCTYPE html&gt;</code>, sémantické značky, video/audio/canvas <b>bez pluginů</b> (konec Flashe), nové typy input a validaci, JS API (úložiště, geolokace).</p>
+
+<h2>3. Element a atribut</h2>
+<pre class="k">&lt;a href="https://www.vsb.cz"&gt;Web VŠB&lt;/a&gt;
+ │  └─ atribut název="hodnota"   └─ uzavírací značka
+ └─ otevírací značka      obsah</pre>
+<ul>
+<li><b>Párové</b> elementy mají obsah a uzavírací značku (<code>p</code>, <code>ul</code>, <code>strong</code>). <b>Nepárové</b> nemají (<code>img</code>, <code>br</code>, <code>hr</code>, <code>input</code>, <code>meta</code>, <code>link</code>).</li>
+<li>Vnořené značky zavírej v <b>opačném pořadí</b>: <code>&lt;p&gt;&lt;strong&gt;…&lt;/strong&gt;&lt;/p&gt;</code>.</li>
+<li>Vlastní data: <code>data-*</code> atributy (v JS <code>el.dataset.stav</code>).</li>
+<li>Entity: <code>&amp;lt;</code> <code>&amp;gt;</code> <code>&amp;amp;</code> <code>&amp;nbsp;</code>. Víc mezer se zobrazí jako jedna. Komentář <code>&lt;!-- --&gt;</code>.</li>
+</ul>
+
+<h2>4. Kostra dokumentu</h2>
+<ul>
+<li><code>&lt;head&gt;</code> = metadata: <code>charset="UTF-8"</code>, <b>viewport</b> (mobil), <code>title</code> (záložka a vyhledávač), <code>description</code>, Open Graph (náhled při sdílení), odkaz na CSS.</li>
+<li><code>&lt;script&gt;</code> bez atributů <b>zastaví</b> zpracování HTML. <code>defer</code> = stahuje souběžně, spustí po sestavení stránky, v pořadí. <code>async</code> = spustí hned po stažení.</li>
+<li><b>Sémantické značky</b>: <code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code>, <code>section</code>, <code>aside</code>, <code>footer</code>. Pomůžou čtečkám, vyhledávačům a přehlednosti kódu.</li>
+</ul>
+
+<h2>5. Formuláře, obrázky, prvky bez JS</h2>
+<ul>
+<li><code>&lt;label for="email"&gt;</code> propojený s <code>id</code> inputu. Typy: email, password, number, date, range, color, file, checkbox, radio…</li>
+<li>Validace bez JS: <code>required</code>, <code>min</code>, <code>max</code>, <code>pattern</code>. <b>Server musí data ověřit vždy.</b></li>
+<li><code>img</code>: <code>alt</code> = textová náhrada (čtečka, chyba načtení, vyhledávač); <code>width</code>/<code>height</code> = stránka neposkakuje; <code>loading="lazy"</code> = stáhne se až při přiblížení.</li>
+<li>Bez JS: <code>details</code>+<code>summary</code> (rozbalovací blok), atribut <code>popover</code>, <code>dialog</code> (<code>showModal()</code>), <code>template</code> (šablona, nezobrazí se).</li>
+</ul>
+
+<h2>6. Přístupnost a ARIA</h2>
+<ul>
+<li>1 z 6 lidí má výrazné postižení (WHO). Zákon: <b>EAA od 28. 6. 2025</b>.</li>
+<li>Pravidla: alt u obrázků, label u formulářů, nadpisy h1–h6 popořadě, vše ovladatelné klávesnicí, kontrast aspoň <b>4,5 : 1</b>.</li>
+<li><b>ARIA</b> doplní informace pro čtečky (<code>aria-label</code>, <code>aria-expanded</code>, <code>role="alert"</code>, <code>aria-hidden</code>). Nemění vzhled ani chování. Nejdřív nativní HTML: <code>&lt;button&gt;</code> místo <code>&lt;div role="button"&gt;</code>. Špatná ARIA je horší než žádná.</li>
+</ul>
+
+<h2>7. CSS: pravidlo a selektory</h2>
+<pre class="k">a.menu:hover { color: #00A498; }
+selektor      vlastnost: hodnota  ← deklarace</pre>
+<table>
+<tr><th>Selektor</th><th>Vybere</th></tr>
+<tr><td><code>p</code></td><td>všechny odstavce</td></tr>
+<tr><td><code>.upozorneni</code></td><td>třídu (může být na více prvcích)</td></tr>
+<tr><td><code>#menu</code></td><td>id (na stránce jen jednou)</td></tr>
+<tr><td><code>nav a</code></td><td>potomek v libovolné hloubce</td></tr>
+<tr><td><code>ul &gt; li</code></td><td>přímé dítě</td></tr>
+<tr><td><code>p + p</code></td><td>sourozenec hned za</td></tr>
+<tr><td><code>li:first-child</code>, <code>:hover</code></td><td><b>pseudotřída</b> (jedna dvojtečka): stav nebo pozice</td></tr>
+<tr><td><code>a::before</code></td><td><b>pseudoelement</b> (dvě dvojtečky): virtuální část, která v HTML není</td></tr>
+</table>
+<p>Kam CSS dát: externí soubor <code>&lt;link&gt;</code> (doporučeno), <code>&lt;style&gt;</code>, nebo inline <code>style="…"</code> (výjimečně).</p>
+
+<h2>8. Kaskáda a specificita</h2>
+<p>Když na jeden prvek míří víc pravidel, rozhoduje postupně: 1. původ a <code>!important</code> → 2. vrstvy <code>@layer</code> → 3. <b>specificita</b> → 4. pořadí (vyhraje poslední).</p>
+<p>Specificita: <b>id &gt; třída &gt; element</b>. Jedno id přebije libovolný počet tříd, jedna třída libovolný počet elementů. Inline <code>style</code> přebije všechny selektory.</p>
+<pre class="k">#menu a        1 id            ← nejsilnější
+.menu .odkaz   2 třídy
+.odkaz         1 třída
+nav ul li a    4 elementy
+a              1 element       ← nejslabší</pre>
+<p><b>Dědičnost</b>: od rodiče se dědí jen textové vlastnosti (<code>color</code>, <code>font-*</code>), ne <code>margin</code>, <code>border</code>, <code>background</code>.</p>
+
+<h2>9. Box model</h2>
+<p>Každý prvek je obdélník ze 4 vrstev zevnitř ven: <b>content</b> → <b>padding</b> (vnitřní okraj, má barvu pozadí) → <b>border</b> → <b>margin</b> (vnější, průhledný).</p>
+<pre class="k">width: 300px; padding: 16px; border: 2px;
+content-box (výchozí): 300 + 2·16 + 2·2 = 336 px
+border-box:            300 px (padding a border jsou uvnitř)</pre>
+<p>Malý jiný příklad: width 200, padding 10, border 1 → content-box = 200 + 20 + 2 = <b>222 px</b>.</p>
+<p>Blokové prvky (<code>div</code>, <code>p</code>) jdou pod sebe, řádkové (<code>span</code>, <code>a</code>) tečou v textu.</p>
+
+<h2>10. Jednotky, rozvržení, responzivita</h2>
+<table>
+<tr><td><code>px</code></td><td>CSS pixel: rámečky, stíny</td></tr>
+<tr><td><code>rem</code></td><td>písmo kořene html (obvykle 16 px): písmo, mezery</td></tr>
+<tr><td><code>em</code></td><td>písmo daného prvku</td></tr>
+<tr><td><code>%</code></td><td>rozměr rodiče</td></tr>
+<tr><td><code>vw</code>, <code>vh</code>, <code>dvh</code></td><td>1 % okna; dvh = skutečná výška na mobilu</td></tr>
+<tr><td><code>ch</code></td><td>šířka znaku „0“ (délka řádku)</td></tr>
+<tr><td><code>fr</code></td><td>podíl volného místa v gridu</td></tr>
+</table>
+<ul>
+<li><b>Flexbox</b> = <b>jeden směr</b> (řada nebo sloupec): menu, lišty. <b>Grid</b> = <b>dvě dimenze</b>: kostra stránky, galerie.</li>
+<li><b>Responzivní design</b> = jedno HTML se přizpůsobí šířce. Pilíře: viewport, pružné rozvržení, pružné obrázky, <b>media queries</b>, <b>mobile-first</b>.</li>
+<li><code>@media (min-width: 768px) {…}</code> platí od šířky 768 px. Další: <code>prefers-color-scheme: dark</code>, <code>print</code>, <code>prefers-reduced-motion</code>.</li>
+<li>Moderní CSS: proměnné <code>--hlavni</code> + <code>var()</code>, zanořování, <code>:has()</code>, <code>@layer</code>, <code>light-dark()</code>, <code>transition</code>.</li>
+</ul>
+
+<h2>11. CSS frameworky</h2>
+<table>
+<tr><th></th><th>Bootstrap</th><th>Tailwind</th></tr>
+<tr><td>Přístup</td><td><b>komponentní</b>: hotové tlačítko, karta, menu</td><td><b>utility-first</b>: malé třídy, jedna vlastnost (<code>p-4</code>)</td></tr>
+<tr><td>Grid</td><td>12 sloupců: container → row → col, na Flexboxu</td><td>skládání tříd v HTML</td></tr>
+<tr><td>Připojení</td><td>stačí odkaz na CDN</td><td>build krok (Vite)</td></tr>
+<tr><td>JS</td><td>má (modal, dropdown), od v5 bez jQuery</td><td>žádný</td></tr>
+</table>
+<p>Bootstrap breakpointy: sm, md (≥ 768 px), lg (≥ 992 px), xl, xxl. Interakce přes <code>data-bs-*</code> atributy. Zdrojové soubory Bootstrapu se neupravují, přepisují se vlastními styly.</p>
+
+<h2>12. JavaScript</h2>
+<ul>
+<li>Jediný jazyk, kterému prohlížeče rozumí přímo (vedle WebAssembly). Běží <b>u uživatele</b>, v sandboxu (nesmí na disk ani spouštět programy).</li>
+<li><b>Dynamicky typovaný</b>, JIT kompilovaný, <b>jednovláknový</b> s asynchronním zpracováním. S Javou nesouvisí.</li>
+<li>1995 Brendan Eich (Netscape, 10 dní) → 1997 ECMAScript 1 → 2015 <b>ES6</b> (let/const, class, moduly, Promise) → 2017 async/await → každý rok nová verze.</li>
+<li><b>ECMAScript</b> = norma jazyka, JavaScript = implementace. Engine: <b>V8</b> (Chrome, Node.js), SpiderMonkey (Firefox), JavaScriptCore (Safari).</li>
+</ul>
+<table>
+<tr><th></th><th>var</th><th>let</th><th>const</th></tr>
+<tr><td>Platnost</td><td>celá funkce</td><td>blok { }</td><td>blok { }</td></tr>
+<tr><td>Nové přiřazení</td><td>ano</td><td>ano</td><td><b>ne</b></td></tr>
+<tr><td>Použití před deklarací</td><td>undefined</td><td>chyba</td><td>chyba</td></tr>
+</table>
+<ul>
+<li><code>1 == "1"</code> je <b>true</b> (převádí typy), <code>1 === "1"</code> je <b>false</b>. Používej <code>===</code>.</li>
+<li>Falsy hodnoty: <code>false, 0, "", null, undefined, NaN</code>. Vše ostatní je v podmínce pravda.</li>
+<li><code>undefined</code> = ještě nepřiřazeno, <code>null</code> = záměrně „nic“. <code>?.</code> bezpečný přístup, <code>??</code> výchozí hodnota.</li>
+<li><code>const o = {}; o.x = 1;</code> je v pořádku: const zakáže nové přiřazení, ne změnu obsahu.</li>
+</ul>
+
+<h2>13. Event loop a asynchronnost</h2>
+<pre class="k">console.log("1");
+setTimeout(() =&gt; console.log("2"), 0);
+Promise.resolve().then(() =&gt; console.log("3"));
+console.log("4");
+// výpis: 1, 4, 3, 2</pre>
+<p>Engine dělá vždy jen jednu věc (zásobník volání). Pomalé věci předá prohlížeči a pokračuje. Když je zásobník prázdný, event loop vezme <b>nejdřív všechny mikroúlohy</b> (Promise), <b>pak jednu makroúlohu</b> (setTimeout, událost).</p>
+<p>Vývoj: <b>callback</b> (vnořování, „callback hell“) → <b>Promise</b> (<code>.then</code>, <code>.catch</code>; stavy pending, fulfilled, rejected) → <b>async/await</b> (dnešní standard).</p>
+
+<h2>14. DOM, události, Web API</h2>
+<ul>
+<li><code>document.querySelector("h1")</code> najde prvek, <code>textContent</code> změní text. Změna se hned projeví, HTML soubor se nemění.</li>
+<li><code>addEventListener("click", …)</code> zaregistruje posluchače. <code>event.preventDefault()</code> zruší výchozí akci.</li>
+<li class="pozor"><code>innerHTML</code> s textem od uživatele = riziko <b>XSS</b>. Pro text používej <code>textContent</code>.</li>
+<li>Web API (nejsou součást jazyka): <code>localStorage</code>, <b>IndexedDB</b>, <b>fetch</b> (nástupce XMLHttpRequest), WebSocket, Web Worker (bez DOM), Service Worker (offline, PWA), geolokace. Citlivá API jen přes HTTPS a se souhlasem.</li>
+</ul>
+
+<h2>15. TypeScript, frameworky, nástroje</h2>
+<ul>
+<li><b>TypeScript</b> (Microsoft, 2012) = nadmnožina JS se <b>statickými typy</b>. Prohlížeč ho nespustí, překládá se do JS (<code>tsc</code>, Vite).</li>
+<li><b>Knihovnu</b> voláš ty (jQuery, D3), <b>framework</b> volá tvůj kód (inverze řízení).</li>
+<li>React (Meta 2013, JSX, virtuální DOM), Vue (Evan You 2014), Angular (Google 2016, TypeScript), Svelte (2016, kompilátor). Komponenty mají <b>props</b> (vstup od rodiče) a <b>state</b> (vnitřní stav).</li>
+<li><b>Meta-framework</b> řeší celou aplikaci i se serverem: Next.js (React), Nuxt (Vue), SvelteKit, Astro.</li>
+<li><b>Node.js</b> (2009) = engine V8 mimo prohlížeč, JS na serveru.</li>
+<li><b>npm</b> instaluje balíčky do <code>node_modules/</code> (ten do Gitu nikdy), <b>lock soubor</b> do Gitu patří. <b>Vite</b> = build nástroj (<code>npm run dev</code>, <code>npm run build</code>).</li>
+<li>Sémantické verzování <b>MAJOR.MINOR.PATCH</b>: <code>^1.4.2</code> povolí 1.x.x, <code>~1.4.2</code> jen 1.4.x.</li>
+<li>Útok <b>Shai-Hulud</b> (září 2025): červ napadl 500+ npm balíčků. Obrana: lock + <code>npm ci</code>, <code>npm audit</code>, 2FA.</li>
+</ul>
+<p class="pozor">Úkol z přednášky: vlastní web v čistém HTML, CSS a JS (bez frameworků), responzivní, s kouskem JS, URL do LMS do 22. 11. 2026. Bez něj nejde psát závěrečný test.</p>
+
+<h2>Procvič</h2>
+<p>Klikni na odpověď, hned uvidíš, jestli je správně a proč.</p>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> přednáška Tvorba webového frontendu (LMS, ZIT).</p>
+<p><b>Další:</b> <a href="0008-typografie-latex.html">Typografie, LaTeX a Markdown</a></p>
+</footer>
+</main>
+<script src="../assets/quiz.js?v=1"></script>
+<script src="../assets/otazky.js?v=1"></script>
+<script>Quiz.mount("q",OTAZKY.frontend);</script>
+</body>
+</html>

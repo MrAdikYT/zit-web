@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git a verzovací systémy</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+<style>
+pre.k{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.6;overflow-x:auto;margin:8px 0;font-size:.92rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.pozor{border-left:3px solid var(--warn);background:var(--warn-soft);padding:8px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+@media(max-width:600px){pre.k{white-space:pre-wrap;font-size:.84rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/zit-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="0003-linux.html">← předchozí</a> · <a href="../index.html">Rozcestník</a></nav>
+<header class="lesson">
+<div class="kicker">ZIT · přednáška 5 · verzování</div>
+<h1>Git a verzovací systémy</h1>
+<p class="lede">Asi 15 minut. Proč verzovat, tři druhy systémů a co znamená commit, push, pull nebo pull request.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> rozlišit lokální, centralizovaný a distribuovaný systém a popsat cestu změny z pracovního adresáře až na GitHub.</p>
+<h2>1. K čemu je verzování</h2>
+<p><b>Verzovací systém</b> si pamatuje každou uloženou podobu souborů. Můžeš se vrátit zpátky, vidíš kdo co změnil a víc lidí může pracovat na stejném projektu.</p>
+<p>Přínosy: historie změn, obnova, spolupráce, paralelní vývoj, méně chyb a konfliktů.</p>
+
+<h2>2. Tři druhy</h2>
+<table>
+<tr><th>Druh</th><th>Kde je historie</th><th>Příklad</th><th>Slabina / síla</th></tr>
+<tr><td><b>Lokální</b></td><td>jen na jednom počítači</td><td>RCS</td><td>nejde spolupracovat</td></tr>
+<tr><td><b>Centralizovaný</b></td><td>na jednom serveru</td><td>CVS, Subversion (SVN)</td><td>server je jediné kritické místo</td></tr>
+<tr><td><b>Distribuovaný</b></td><td><b>každý má celou kopii</b> i s historií</td><td><b>Git</b></td><td>práce offline, zálohy u všech</td></tr>
+</table>
+
+<h2>3. Git</h2>
+<ul>
+<li>Vytvořil ho <b>Linus Torvalds v roce 2005</b> (ten od Linuxu).</li>
+<li>Distribuovaný, otevřený, zdarma.</li>
+<li>Všechno je ve skryté složce <b>.git</b> v projektu: historie, stav, nastavení.</li>
+<li>Git ukládá <b>snímky</b> (celý stav projektu), ne rozdíly.</li>
+</ul>
+
+<h2>4. Cesta změny</h2>
+<p>Změna prochází čtyřmi místy. Tohle je jádro celé přednášky:</p>
+<pre class="k">pracovní adresář ──add──▶ staging area ──commit──▶ lokální repozitář ──push──▶ vzdálený repozitář
+                                                                    ◀──pull / fetch──</pre>
+<ul>
+<li><b>Staging area (index)</b> = přípravný prostor. Příkazem <code>add</code> vybereš, které změny půjdou do příštího commitu. Zatím nejsou v repozitáři.</li>
+<li><b>Commit</b> = uložení snímku do repozitáře s krátkým popisem. Má jednoznačný <b>hash</b>, autora a čas.</li>
+<li><b>Push</b> = pošle tvoje commity na vzdálený repozitář.</li>
+<li><b>Fetch</b> = jen <b>stáhne</b> informace ze vzdáleného repozitáře, tvoje soubory nezmění.</li>
+<li><b>Pull = fetch + merge</b>: stáhne a rovnou sloučí do tvé větve.</li>
+<li><b>Clone</b> = vytvoří lokální kopii vzdáleného repozitáře.</li>
+</ul>
+
+<h2>5. Větve</h2>
+<ul>
+<li><b>Branch (větev)</b> = samostatná linie vývoje. Hlavní větev se jmenuje <b>main</b> (dříve master).</li>
+<li><b>Merge</b> = sloučení změn z jedné větve do jiné.</li>
+<li><b>Pull request</b> = žádost o sloučení větve, kterou někdo zkontroluje a schválí. Typické pro <b>GitHub Flow</b> (týmová práce s kontrolou kódu).</li>
+</ul>
+
+<h2>6. Nastavení a příkazy</h2>
+<pre class="k">git config --global user.name "Jméno"
+git config --global user.email adresa@example.com
+git config --list
+git --version</pre>
+<p>Další příkazy z přednášky: <code>init</code>, <code>clone</code>, <code>status</code>, <code>add</code>, <code>commit</code>, <code>push</code>, <code>pull</code>, <code>fetch</code>, <code>branch</code>, <code>switch</code>, <code>merge</code>, <code>diff</code>, <code>log</code>, <code>revert</code>.</p>
+<p>Instalace: Windows z git-scm.com, macOS <code>brew install git</code>, Linux <code>sudo apt install git</code>. Grafické nástroje: Git Bash, GitKraken, TortoiseGit.</p>
+
+<h2>7. .gitignore a LFS</h2>
+<p><b>.gitignore</b> je textový soubor se seznamem věcí, které do repozitáře <b>nepatří</b>:</p>
+<ul>
+<li>výstupy buildu: <code>bin/</code>, <code>obj/</code>, <code>dist/</code>, <code>*.class</code>, <code>__pycache__/</code></li>
+<li>závislosti: <code>node_modules/</code>, <code>venv/</code></li>
+<li>soubory IDE a systému: <code>.vs/</code>, <code>.idea/</code>, <code>.DS_Store</code></li>
+<li><b>tajné údaje</b>: <code>.env</code>, klíče, hesla, tokeny</li>
+<li>logy a dočasné soubory: <code>*.log</code>, <code>*.tmp</code></li>
+</ul>
+<p><b>Git LFS</b> (Large File Storage) řeší velké soubory: v repozitáři je jen ukazatel, samotný soubor leží na LFS serveru.</p>
+
+<h2>8. GitHub</h2>
+<p>GitHub je webová platforma pro hostování Git repozitářů: přes <b>630 milionů repozitářů</b> a přes <b>180 milionů vývojářů</b>. Alternativy: <b>GitLab</b> (škola má gitlab.vsb.cz), Bitbucket, Azure DevOps.</p>
+<table>
+<tr><th>Funkce</th><th>Co to je</th></tr>
+<tr><td>Stars / Forks</td><td>ohodnocení / vlastní kopie cizího repozitáře</td></tr>
+<tr><td>Issues</td><td>evidence problémů a úkolů</td></tr>
+<tr><td>Pull requests</td><td>návrhy změn ke kontrole a sloučení</td></tr>
+<tr><td>Actions</td><td>automatizace: build, testy, nasazení</td></tr>
+<tr><td>Gists</td><td>sdílení malých kousků kódu</td></tr>
+<tr><td>Copilot</td><td>AI pomocník při psaní kódu</td></tr>
+</table>
+<p>Git ≠ GitHub: Git je program, GitHub je služba, kde repozitáře leží.</p>
+
+<h2>Procvič</h2>
+<p>Klikni na odpověď, hned uvidíš, jestli je správně a proč.</p>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> přednáška Verzovací systémy, GIT (LMS, ZIT).</p>
+<p><b>Další:</b> <a href="0005-docker.html">Kontejnerizace a Docker</a></p>
+</footer>
+</main>
+<script src="../assets/quiz.js?v=1"></script>
+<script src="../assets/otazky.js?v=1"></script>
+<script>Quiz.mount("q",OTAZKY.git);</script>
+</body>
+</html>

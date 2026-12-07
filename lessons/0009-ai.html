@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umělá inteligence a AI nástroje</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+<style>
+pre.k{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.6;overflow-x:auto;margin:8px 0;font-size:.92rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.pozor{border-left:3px solid var(--warn);background:var(--warn-soft);padding:8px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+@media(max-width:600px){pre.k{white-space:pre-wrap;font-size:.84rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/zit-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="0008-typografie-latex.html">← předchozí</a> · <a href="../index.html">Rozcestník</a></nav>
+<header class="lesson">
+<div class="kicker">ZIT · přednáška 10 · AI</div>
+<h1>Umělá inteligence a AI nástroje</h1>
+<p class="lede">Asi 25 minut. Co je AI, ML a LLM, tokeny, kontext, halucinace, lokální modely, agenti, MCP a pravidla.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> vysvětlit, jak LLM generuje text, co je token, kontextové okno a halucinace, a rozlišit prompt, skill, nástroj a MCP.</p>
+<h2>1. Co se skrývá pod „AI“</h2>
+<p>Pojmy jsou do sebe vnořené, každý další je užší:</p>
+<table>
+<tr><td><b>Umělá inteligence (AI)</b></td><td>systémy na úlohy, které chtějí „inteligenci“: šachy, plánování trasy</td></tr>
+<tr><td><b>Strojové učení (ML)</b></td><td>pravidla se neprogramují, model se je naučí z dat: filtr spamu</td></tr>
+<tr><td><b>Hluboké učení (DL)</b></td><td>vícevrstvé neuronové sítě: rozpoznání obličeje, přepis řeči</td></tr>
+<tr><td><b>Generativní AI</b></td><td>vytváří nový obsah: text, obrázky, hudbu, kód</td></tr>
+<tr><td><b>LLM</b></td><td>velké jazykové modely pro text a kód: chatboti, agenti</td></tr>
+</table>
+<ul>
+<li><b>Symbolická AI</b> = pravidla zapsaná člověkem (průhledná, selže mimo pravidla). <b>Strojové učení</b> = pravidla z příkladů (těžko vysvětlit rozhodnutí).</li>
+<li><b>Úzká AI</b> umí jednu oblast; patří sem všechny dnešní systémy <b>včetně LLM</b>. <b>AGI</b> (obecná AI) je zatím jen cíl.</li>
+</ul>
+
+<h2>2. Historie</h2>
+<table>
+<tr><td>1950</td><td>Turingův test</td><td>2012</td><td>AlexNet, nástup hlubokého učení</td></tr>
+<tr><td>1956</td><td>Dartmouth, vzniká pojem AI</td><td>2016</td><td>AlphaGo porazil Lee Sedola</td></tr>
+<tr><td>1966</td><td>ELIZA, první chatbot</td><td><b>2017</b></td><td><b>Transformer</b> (Google)</td></tr>
+<tr><td>1974–93</td><td>AI zimy, expertní systémy</td><td>2018</td><td>GPT-1, BERT</td></tr>
+<tr><td>1997</td><td>Deep Blue porazil Kasparova</td><td>2022</td><td>ChatGPT</td></tr>
+<tr><td></td><td></td><td>2024 / 2025–26</td><td>reasoning modely / agenti, MCP, skills</td></tr>
+</table>
+
+<h2>3. Jak se stroj učí</h2>
+<ul>
+<li>Data → <b>trénink</b> (ladění vah) → model → <b>inference</b> (použití) → výstup.</li>
+<li><b>S učitelem</b>: data i správné odpovědi (toto je spam). <b>Bez učitele</b>: jen data, model hledá skupiny sám. <b>Posilované</b>: agent zkouší akce a dostává odměnu.</li>
+<li><b>Parametry</b> = váhy mezi neurony, každá spojnice jedno číslo. Model s 8 mld. parametrů × 2 bajty ≈ <b>16 GB</b>.</li>
+</ul>
+
+<h2>4. LLM a tokeny</h2>
+<p><b>LLM</b> je neuronová síť natrénovaná, aby <b>předpověděla další token</b>. Nic víc. Generování = opakovaná předpověď: vybraný token se přidá na konec a hádá se další.</p>
+<ul>
+<li><b>Token</b> = častý kousek textu (ne písmeno, ne vždy celé slovo). Každý má své číslo.</li>
+<li>Čeština potřebuje na stejný obsah <b>víc tokenů</b> než angličtina.</li>
+<li>Cena API se platí za vstupní i výstupní tokeny; rychlost v tokenech za sekundu.</li>
+<li>Model <b>nehledá fakta v databázi</b>, generuje pravděpodobný text.</li>
+</ul>
+
+<h2>5. Kontextové okno</h2>
+<p><b>Kontext</b> = vše, co model při dotazu „vidí“: systémový prompt, historii konverzace, soubory, výsledky nástrojů, nový dotaz. Velikost v tokenech.</p>
+<ul>
+<li>Model je <b>bezstavový</b>: aplikace mu celou konverzaci posílá znovu s každým dotazem.</li>
+<li>„Paměť“ mezi konverzacemi řeší <b>aplikace</b> (uloží poznámky a vloží je do kontextu).</li>
+<li>Při přetečení se starší obsah zkrátí nebo shrne. Delší kontext = dražší a pomalejší.</li>
+</ul>
+
+<h2>6. Embeddingy a Transformer</h2>
+<ul>
+<li><b>Embedding</b> = text převedený na bod (vektor stovek čísel) v „prostoru významů“. Podobný význam = blízké body (pes – kočka). Podobnost se měří úhlem (<b>kosinová podobnost</b>: 1 stejné, 0 nesouvisí). Vztahy jsou směry: král − muž + žena ≈ královna.</li>
+<li><b>Transformer</b> (Google, 2017) je architektura všech dnešních LLM. <b>Attention</b>: každý token se podívá na ostatní a upřesní svůj význam („zámek na kopci“ vs. „zámek na dveřích“). Celý text se zpracuje naráz, paralelně na GPU.</li>
+</ul>
+
+<h2>7. Jak vzniká model a jak vybírá slovo</h2>
+<ol>
+<li><b>Předtrénování</b>: biliony tokenů, předpověď dalšího tokenu → <b>základní model</b> (jen doplňuje text).</li>
+<li><b>Doladění na instrukce</b>: ukázky dotaz → dobrá odpověď → <b>asistent</b>.</li>
+<li><b>Ladění zpětnou vazbou (RLHF)</b>: lidé a kontroly hodnotí odpovědi.</li>
+</ol>
+<table>
+<tr><td><b>teplota</b></td><td>nízká = předvídatelné (fakta, kód 0–0,3), vysoká = rozmanité (texty 0,7–1)</td></tr>
+<tr><td><b>top-p</b></td><td>losuje jen z tokenů, které dohromady dají p (např. 90 %)</td></tr>
+<tr><td><b>top-k</b></td><td>losuje jen z k nejpravděpodobnějších</td></tr>
+<tr><td><b>max tokenů</b></td><td>horní mez délky odpovědi</td></tr>
+<tr><td><b>seed</b></td><td>pevná „náhoda“ pro opakovatelné testy</td></tr>
+</table>
+<p><b>Greedy</b> = vždy nejpravděpodobnější token. <b>Vzorkování</b> = losování podle pravděpodobností, proto stejný dotaz dá různé odpovědi.</p>
+
+<h2>8. Halucinace a limity</h2>
+<ul>
+<li><b>Halucinace</b> = věrohodně vypadající, ale smyšlená informace (třeba neexistující článek i s DOI). Vzniká, protože model nemá databázi faktů a nepozná, že odpověď neví. Častěji u citací, čísel, URL.</li>
+<li>Obrana: chtít zdroje a dohledat je, vyhledávání, RAG, nižší teplota, kód ověřit testy.</li>
+<li>Další limity: <b>datum znalostí</b>, písmena a počty (vidí tokeny, ne písmena: „kolik r je ve strawberry“), předsudky, citlivost na formulaci, <b>prompt injection</b>.</li>
+<li><b>Reasoning modely</b> si nejdřív napíšou mezikroky. Pomalejší a dražší (platí se i tokeny přemýšlení), lepší na matematiku a kód.</li>
+</ul>
+
+<h2>9. Další modely</h2>
+<p>obraz → text (OCR, popis), řeč → text (<b>STT</b>, Whisper), text → řeč (<b>TTS</b>), text → obraz (Stable Diffusion, Midjourney), text → video, text → hudba, text → embedding. Obrázky vznikají <b>difuzí</b>: model postupně odstraňuje šum. Vision model řeže obrázek na dlaždice = obrazové tokeny.</p>
+
+<h2>10. Cloud, nebo lokálně</h2>
+<table>
+<tr><th></th><th>Cloud</th><th>Lokální model</th></tr>
+<tr><td>Kvalita</td><td>nejvýkonnější modely</td><td>menší modely podle HW</td></tr>
+<tr><td>Cena</td><td>za tokeny / předplatné</td><td>hardware, elektřina, správa</td></tr>
+<tr><td>Soukromí</td><td>data odcházejí ven</td><td><b>data zůstávají u tebe</b></td></tr>
+<tr><td>Offline</td><td>ne</td><td>ano</td></tr>
+</table>
+<ul>
+<li>Lokálně: <b>Ollama</b>, llama.cpp, vLLM; modely z Hugging Face ve formátu <b>GGUF</b> (jeden soubor).</li>
+<li><b>Kvantizace</b> = váhy s menší přesností. 8 mld. parametrů: 16 bitů ≈ 16 GB, 8 bitů ≈ 8 GB, <b>4 bity ≈ 4,5 GB</b> (nejčastější, mírný pokles kvality).</li>
+<li>Paměť ≈ parametry × bity / 8 + rezerva. Rychlost ≈ propustnost paměti / velikost aktivních vah.</li>
+<li><b>MoE</b> (Mixture of Experts): pro každý token se zapojí jen část „expertů“.</li>
+<li><b>Open-weight</b> = váhy ke stažení (DeepSeek, Qwen, Mistral, Gemma). <b>Proprietární</b> = jen jako služba (GPT, Claude, Gemini). Open-weight ≠ open-source (data a postup nejsou veřejné).</li>
+</ul>
+
+<h2>11. Prostředí a promptování</h2>
+<p>Čtyři úrovně: <b>konverzace</b> (chat) → <b>asistence</b> (AI v aplikacích, IDE) → <b>delegace</b> (agent) → <b>integrace</b> (API, workflow n8n, Make, Zapier).</p>
+<p>Dobrý prompt: <b>cíl, kontext, příklady, formát, omezení, iterace</b>. <b>Context engineering</b>: výsledek závisí hlavně na tom, co model při dotazu vidí.</p>
+<ul>
+<li><b>Vibecoding</b> = programování jen popisem, kód nečteš. OK na prototyp, ne na produkci, bezpečnost, ani když se učíš.</li>
+<li><b>API</b>: HTTP POST s klíčem v hlavičce, bezstavové (historii posílá klient). <b>API klíč = heslo, nikdy do Gitu.</b></li>
+<li>Výpočet ceny: 2 000 vstupních + 500 výstupních tokenů při 3 / 15 USD za milion = 0,006 + 0,0075 ≈ <b>0,014 USD</b>.</li>
+</ul>
+
+<h2>12. RAG, nástroje, agenti, MCP</h2>
+<ul>
+<li><b>RAG</b>: dokumenty se rozdělí, převedou na embeddingy do vektorové databáze; k dotazu se najdou podobné části a vloží do promptu. Odpověď lze ověřit ve zdroji. <b>Fine-tuning</b> je lepší na styl a formát, horší na fakta.</li>
+<li><b>Tool use</b>: model si <b>řekne</b> o volání nástroje (get_weather), aplikace ho provede a výsledek vrátí modelu.</li>
+<li><b>Agent</b> = model, který <b>ve smyčce</b> používá nástroje, dokud nesplní cíl. Agent = model + <b>harness</b> (program kolem: smyčka, nástroje, kontext, oprávnění).</li>
+<li>Řízení agentů: oprávnění, sandbox, revize (git diff, testy), <b>AGENTS.md</b> (agent ho bere jako doporučení).</li>
+<li><b>MCP</b> (Model Context Protocol) = „USB-C pro AI“: místo N × M propojení jen N + M. Server nabízí <b>tools</b> (akce), <b>resources</b> (data), <b>prompts</b> (šablony). JSON-RPC.</li>
+</ul>
+<table>
+<tr><td><b>Prompt</b></td><td>CO udělat teď</td></tr>
+<tr><td><b>Skill</b></td><td>JAK to dělat dobře (složka se SKILL.md, načte se, až se hodí)</td></tr>
+<tr><td><b>Nástroj</b></td><td>ČÍM to provést</td></tr>
+<tr><td><b>MCP</b></td><td>jak to PŘIPOJIT</td></tr>
+</table>
+
+<h2>13. Bezpečnost, pravidla, AI Act</h2>
+<ul>
+<li><b>Prompt injection</b> = instrukce schované v datech (bílý text na stránce) ovládnou model. Nebezpečná kombinace: přístup k soukromým datům + nedůvěryhodný obsah + možnost posílat data ven.</li>
+<li>Princip <b>nejmenších oprávnění</b>. Plošný zákaz nefunguje → „stínová AI“.</li>
+<li>Ve studiu: za výsledek odpovídá student, AI není zdroj, použití AI přiznat.</li>
+<li><b>AI Act</b> dělí systémy podle rizika: <b>nepřijatelné</b> (zakázáno: sociální skóre), <b>vysoké</b> (nábor, školství, úvěry), <b>omezené</b> (transparentnost: chatbot, deepfake), <b>minimální</b> (spam filtr, hry). V platnosti od 8/2024, v ČR dozor hlavně ČTÚ.</li>
+</ul>
+
+<h2>Procvič</h2>
+<p>Klikni na odpověď, hned uvidíš, jestli je správně a proč.</p>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> přednáška Umělá inteligence a AI nástroje (LMS, ZIT).</p>
+<p><b>Další:</b> <a href="0010-cvicny-test.html">Cvičný test</a></p>
+</footer>
+</main>
+<script src="../assets/quiz.js?v=1"></script>
+<script src="../assets/otazky.js?v=1"></script>
+<script>Quiz.mount("q",OTAZKY.ai);</script>
+</body>
+</html>

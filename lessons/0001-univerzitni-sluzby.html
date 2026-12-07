@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Univerzitní služby a přihlašování</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+<style>
+pre.k{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.6;overflow-x:auto;margin:8px 0;font-size:.92rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.pozor{border-left:3px solid var(--warn);background:var(--warn-soft);padding:8px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+@media(max-width:600px){pre.k{white-space:pre-wrap;font-size:.84rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/zit-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">Rozcestník</a></nav>
+<header class="lesson">
+<div class="kicker">ZIT · přednáška 2 · infrastruktura VŠB</div>
+<h1>Univerzitní služby a přihlašování</h1>
+<p class="lede">Asi 15 minut. Kde se na škole přihlašuješ, k čemu je která služba a jak funguje pošta, Wi-Fi a VPN.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> vysvětlit SSO a MFA, rozlišit POP3, IMAP a SMTP, vybrat správnou Wi-Fi a říct, k čemu je VPN.</p>
+<h2>1. Kdo je kdo na škole</h2>
+<p>Škola má tři úrovně. Každá se stará o něco jiného:</p>
+<table>
+<tr><th>Úroveň</th><th>Příklad</th><th>Co zajišťuje</th></tr>
+<tr><td>Univerzita</td><td>VŠB-TUO</td><td>provoz: stravování, koleje, síť, technologie</td></tr>
+<tr><td>Fakulta</td><td>FEI</td><td>studijní agendu, kam jsi „zařazený“</td></tr>
+<tr><td>Katedra</td><td>Katedra informatiky</td><td>samotnou výuku tvého studijního programu</td></tr>
+</table>
+
+<h2>2. Jedno přihlášení na všechno: SSO</h2>
+<p><b>SSO (Single Sign-On)</b> znamená, že se přihlásíš jednou a pak můžeš do více služeb bez dalšího zadávání hesla. Služby si mezi sebou předávají <b>token</b>, tedy důkaz, že už jsi přihlášený.</p>
+<ul>
+<li>Přihlašovací jméno je <b>login</b> (osobní číslo), případně <code>login@vsb.cz</code>.</li>
+<li>Jedno heslo, jedna identita, snazší správa a vyšší bezpečnost (heslo píšeš méně často).</li>
+</ul>
+<p><b>MFA (Multi-Factor Authentication)</b> = ověření víc než jedním způsobem. Faktory jsou tři druhy:</p>
+<ul>
+<li><b>něco víte</b>: heslo, PIN,</li>
+<li><b>něco máte</b>: telefon s aplikací, klíčenka,</li>
+<li><b>něco jste</b>: otisk prstu, obličej.</li>
+</ul>
+<p>Příklad: heslo + kód z telefonu = dva různé faktory. Dvě hesla za sebou jsou pořád jen „něco víte“.</p>
+<p>Další pojmy z přednášky:</p>
+<ul>
+<li><b>Identity Provider</b>: služba, která ověří, kdo jsi, a řekne to ostatním (bankovní identita; protokoly OAuth, SAML, OpenID).</li>
+<li><b>LDAP</b> (Lightweight Directory Access Protocol): úložiště identit, tedy údajů o uživatelích. Odtud „LDAP heslo“.</li>
+<li><b>Passkey</b> (přístupový klíč, standard FIDO2): přihlášení bez hesla přes správce hesel nebo klíčenku.</li>
+</ul>
+
+<h2>3. E-mail: tři protokoly</h2>
+<p>Školní adresa: <code>login@vsb.cz</code>. Webová pošta běží v <b>Roundcube</b> na posta.vsb.cz. Sledovat poštu je tvoje povinnost; přesměrování nastavíš v uzivatel.vsb.cz.</p>
+<table>
+<tr><th>Protokol</th><th>Co dělá</th><th>Kde zůstane pošta</th></tr>
+<tr><td><b>SMTP</b></td><td><b>odesílá</b> poštu</td><td>(jen posílá)</td></tr>
+<tr><td><b>POP3</b></td><td>přístup do schránky, poštu <b>stáhne</b> do klienta</td><td>v tvém počítači</td></tr>
+<tr><td><b>IMAP</b></td><td>vzdálený přístup do schránky</td><td><b>na serveru</b>, složky a „přečteno“ se synchronizují</td></tr>
+</table>
+<p>Pomůcka: <b>S</b>MTP = <b>S</b>end. IMAP je ten, co drží poštu na serveru, proto funguje stejně v mobilu i v počítači.</p>
+<p>MS Exchange / Office 365 pošta jen na žádost (převod schránky přes idesk.vsb.cz).</p>
+
+<h2>4. Wi-Fi na škole</h2>
+<p>Wi-Fi vysílá na <b>2,4 GHz, 5 GHz a 6 GHz</b>. První verze je z roku 1999 (11 Mb/s).</p>
+<table>
+<tr><th>Síť</th><th>Jak se přihlásíš</th><th>K čemu</th></tr>
+<tr><td><b>eduroam</b></td><td><code>login@vsb.cz</code> + <b>WifiHeslo</b></td><td>mezinárodní, funguje i na jiných univerzitách ve světě</td></tr>
+<tr><td><b>TUONET-Simple</b></td><td>bez šifrování, přihlášení přes prohlížeč <b>každých 20 minut</b></td><td>rychlé připojení bez nastavování</td></tr>
+<tr><td><b>TUONET-IoT</b></td><td>žádost pro každé zařízení zvlášť</td><td>chytrá zařízení (IoT), omezené připojení</td></tr>
+</table>
+<p>eduroam = <b>edu</b>cation <b>roam</b>ing. Ověří tě tvoje domovská škola, i když sedíš v jiné.</p>
+
+<h2>5. VPN</h2>
+<p><b>VPN (Virtual Private Network)</b> šifruje spojení mezi tvým zařízením a cílovou sítí. Data jdou zabezpečeným <b>tunelem</b>. Umí skrýt nebo změnit IP adresu, ochránit tě na veřejné Wi-Fi a zpřístupnit obsah blokovaný podle země.</p>
+<p>Školní VPN: <b>Cisco Secure Client</b>, adresa <b>vpn.vsb.cz</b>, login + LDAP heslo. Tvůj počítač se pak tváří jako <b>součást školní sítě</b> a dostane školní IP adresu <b>158.196.x.x</b>, ať jsi kdekoliv.</p>
+
+<h2>6. Cloud a další služby</h2>
+<table>
+<tr><th>Služba</th><th>Přihlášení</th><th>Co si zapamatovat</th></tr>
+<tr><td>Microsoft 365, Teams</td><td>login@vsb.cz + LDAP heslo</td><td>Office i desktopové aplikace, licence jen na dobu studia</td></tr>
+<tr><td>Google Workspace</td><td>adresa s doménou <b>@g.vsb.cz</b></td><td>heslo je <b>jiné</b> než LDAP, první najdeš v uzivatel.vsb.cz</td></tr>
+<tr><td>Microsoft Azure</td><td>portal.azure.com, vyžaduje <b>MFA</b></td><td>kredit <b>89 USD na 1 rok</b>, software zdarma (Windows 11 EDU, Visual Studio)</td></tr>
+<tr><td>homel.vsb.cz</td><td>login</td><td>vlastní web na adrese homel.vsb.cz/~login</td></tr>
+<tr><td>gitlab.vsb.cz</td><td>login</td><td>školní Git repozitáře</td></tr>
+<tr><td>kelvin.cs.vsb.cz</td><td>login</td><td>odevzdávání úkolů a testů</td></tr>
+<tr><td>Overleaf, Citace PRO</td><td>přes školu</td><td>LaTeX online, citace</td></tr>
+</table>
+<p>Discord (discord-fei.vsb.cz) někteří vyučující používají, ale <b>není oficiální</b> platforma školy.</p>
+
+<h2>7. Linux na Windows: WSL</h2>
+<p>Linux můžeš mít jako samostatný systém, ve virtuálním stroji (VirtualBox), v kontejneru (Docker), nebo přes <b>WSL</b> (Windows Subsystem for Linux, verze 2) přímo ve Windows.</p>
+<pre class="k">wsl --install                              (v příkazové řádce jako správce)
+sudo apt update
+sudo apt install build-essential gdb       (balíčky pro UPR)
+sudo apt install mc                        (správce souborů)</pre>
+<p><b>VS Code</b> je zdarma, multiplatformní <b>IDE</b> (Integrated Development Environment) a umí se napojit na WSL.</p>
+
+<h2>Procvič</h2>
+<p>Klikni na odpověď, hned uvidíš, jestli je správně a proč.</p>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> přednáška Základní informace a infrastruktura VŠB-TUO (LMS, ZIT).</p>
+<p><b>Další:</b> <a href="0002-internet-site.html">Internet a počítačové sítě</a></p>
+</footer>
+</main>
+<script src="../assets/quiz.js?v=1"></script>
+<script src="../assets/otazky.js?v=1"></script>
+<script>Quiz.mount("q",OTAZKY.infra);</script>
+</body>
+</html>

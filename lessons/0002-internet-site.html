@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet a počítačové sítě</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+<style>
+pre.k{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.6;overflow-x:auto;margin:8px 0;font-size:.92rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.pozor{border-left:3px solid var(--warn);background:var(--warn-soft);padding:8px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+@media(max-width:600px){pre.k{white-space:pre-wrap;font-size:.84rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/zit-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="0001-univerzitni-sluzby.html">← předchozí</a> · <a href="../index.html">Rozcestník</a></nav>
+<header class="lesson">
+<div class="kicker">ZIT · přednáška 3 · internet</div>
+<h1>Internet a počítačové sítě</h1>
+<p class="lede">Asi 15 minut. Co je internet, jak se počítač najde v síti a kdo internet řídí.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> rozlišit IP a MAC adresu, router a switch, TCP a UDP, a vědět, co dělá DNS a kdo vydává RFC.</p>
+<h2>1. Co je internet</h2>
+<ul>
+<li>Internet je <b>síť sítí</b> (network of networks): celosvětová, veřejně přístupná množina propojených sítí.</li>
+<li>Data posílá po malých kouscích, <b>paketech</b>. Tomu se říká <b>přepínání paketů</b> (packet switching).</li>
+<li><b>Internet ≠ Web.</b> Internet je síť (kabely, adresy, protokoly). Web jsou stránky, které po ní jezdí přes HTTP. Po internetu jde i e-mail, hry nebo SSH.</li>
+</ul>
+
+<h2>2. Internet v Česku</h2>
+<table>
+<tr><th>Rok</th><th>Co se stalo</th></tr>
+<tr><td>1990</td><td>ČVUT připojeno do sítě EARN (9600 bitů/s)</td></tr>
+<tr><td><b>13. 2. 1992</b></td><td>formální připojení Československa k internetu</td></tr>
+<tr><td>1992+</td><td>páteřní síť mezi univerzitami: <b>CESNET</b></td></tr>
+<tr><td>1995</td><td>internet pro veřejnost a firmy, první internetová kavárna</td></tr>
+<tr><td>1996</td><td>seznam.cz (google.com až 1998)</td></tr>
+<tr><td>1999</td><td>masové využití: vytáčené připojení, portály, e-shopy</td></tr>
+</table>
+
+<h2>3. Adresy a zařízení</h2>
+<p>Síť si představ jako město. Každý dům potřebuje adresu, aby k němu došla pošta.</p>
+<table>
+<tr><th></th><th>IP adresa</th><th>MAC adresa</th></tr>
+<tr><td>Co to je</td><td>adresa uzlu v síti, může se měnit</td><td>pevný identifikátor síťové karty</td></tr>
+<tr><td>Velikost</td><td>IPv4 <b>32 bitů</b>, IPv6 <b>128 bitů</b></td><td><b>48 bitů</b> (výrobce + sériové číslo)</td></tr>
+<tr><td>Vrstva OSI</td><td><b>3</b>, síťová</td><td><b>2</b>, spojová</td></tr>
+<tr><td>K čemu</td><td>směrování mezi sítěmi</td><td>doručení v lokální síti (LAN)</td></tr>
+</table>
+<p><b>DHCP</b> automaticky přidělí zařízení IP adresu, když se připojí. Adresy jsou veřejné nebo privátní, a existují speciální (localhost, broadcast, adresa sítě).</p>
+<table>
+<tr><th>Zařízení</th><th>Co dělá</th><th>Vrstva</th></tr>
+<tr><td><b>Router</b> (směrovač)</td><td>propojuje <b>různé sítě</b> podle IP adres</td><td>3</td></tr>
+<tr><td><b>Switch</b> (přepínač)</td><td>propojuje zařízení <b>uvnitř jedné LAN</b></td><td>2</td></tr>
+<tr><td><b>Firewall</b></td><td>hlídá a blokuje nebezpečný provoz podle pravidel</td><td>SW i HW</td></tr>
+</table>
+<ul>
+<li><b>ISP</b> (Internet Service Provider): firma, která ti prodává připojení a dá ti IP adresu.</li>
+<li><b>Wi-Fi mesh</b>: víc přístupových bodů tvoří jednu Wi-Fi se stejným názvem (<b>SSID</b>) a plynulým pokrytím.</li>
+</ul>
+
+<h2>4. Jména místo čísel: doména, DNS, URL</h2>
+<ul>
+<li><b>Doména</b> je čitelný název (vsb.cz), který odpovídá IP adrese. Poslední část (.cz, .com) je <b>TLD</b> (Top Level Domain).</li>
+<li><b>DNS</b> (Domain Name System) převádí doménu na IP adresu (a obráceně). Je to „telefonní seznam internetu“. Dotaz řeší <b>DNS resolver</b> (od ISP, nebo třeba 8.8.8.8), pak TLD servery a autoritativní servery. Výsledek se ukládá do cache.</li>
+<li><b>URL</b> je adresa konkrétního zdroje, třeba stránky nebo obrázku.</li>
+</ul>
+
+<h2>5. Protokoly a vrstvy</h2>
+<p>Protokol = dohodnutá pravidla komunikace. Model <b>OSI</b> má 7 vrstev; tady potřebuješ 2, 3, 4 a 7.</p>
+<table>
+<tr><th>Vrstva</th><th>Protokoly</th><th>Poznámka</th></tr>
+<tr><td>7 aplikační</td><td>HTTP, HTTPS, FTP, SSH, SMTP, POP3</td><td>konkrétní služby</td></tr>
+<tr><td>4 transportní</td><td><b>TCP</b>, <b>UDP</b></td><td>jak se data přenesou</td></tr>
+<tr><td>3 síťová</td><td>IP</td><td>router, IP adresy</td></tr>
+<tr><td>2 spojová</td><td>Ethernet, Wi-Fi</td><td>switch, MAC adresy</td></tr>
+</table>
+<table>
+<tr><th>TCP</th><th>UDP</th></tr>
+<tr><td><b>spolehlivý a spojový</b>: ověří, že vše dorazilo a ve správném pořadí</td><td><b>nespolehlivý a bezespojový</b>: pošle a nečeká, je rychlejší</td></tr>
+<tr><td>HTTP (do verze 2), FTP, SMTP, POP3</td><td>streamy, online hry, <b>DNS</b>, HTTP/3 (QUIC)</td></tr>
+</table>
+<ul>
+<li><b>HTTP</b> přenáší web, <b>FTP</b> soubory, <b>SSH</b> slouží ke vzdálenému připojení.</li>
+<li><b>HTTPS</b> je šifrované HTTP: port <b>443</b> místo <b>80</b>, šifrování přes <b>SSL/TLS</b>. Dnes standard.</li>
+</ul>
+
+<h2>6. Kdo internet řídí</h2>
+<table>
+<tr><th>Kdo</th><th>Co dělá</th></tr>
+<tr><td><b>IETF</b></td><td>vyvíjí protokoly (HTTP, TCP/IP, DNS, TLS, IPv6) a <b>vydává RFC</b>; otevřená komunita dobrovolníků</td></tr>
+<tr><td><b>ICANN / IANA</b></td><td>domény a TLD, čísla portů, kořenové DNS záznamy</td></tr>
+<tr><td><b>IAB</b></td><td>dohled nad architekturou internetu, vede IETF</td></tr>
+<tr><td><b>W3C</b></td><td>standardy webu: HTML, CSS, XML, SVG, DOM</td></tr>
+</table>
+<p><b>RFC</b> (Request For Comments) jsou číslované dokumenty se standardy a návrhy, je jich přes 9000. Příklady: <b>RFC 791 = IPv4</b>, <b>RFC 8446 = TLS 1.3</b>, RFC 3339 = formát data. Ne každé RFC je standard, některá jsou jen návrhy nebo informace.</p>
+
+<h2>7. Problémy a budoucnost</h2>
+<ul>
+<li><b>Málo IPv4 adres</b>: 32 bitů ≈ 4 miliardy adres. Řešení: <b>CIDR</b> (přidělování bez tříd), <b>NAT</b> (víc zařízení za jednou veřejnou adresou s privátními adresami uvnitř) a IPv6.</li>
+<li>Dál: bezpečnost, spam, soukromí, důvěryhodnost informací, cenzura, autorská práva.</li>
+<li>Budoucnost: IoT, mobilní internet, AI, cloud, sémantický web, blockchain.</li>
+</ul>
+
+<h2>Procvič</h2>
+<p>Klikni na odpověď, hned uvidíš, jestli je správně a proč.</p>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> přednáška Internet (LMS, ZIT).</p>
+<p><b>Další:</b> <a href="0003-linux.html">Operační systémy a Linux</a></p>
+</footer>
+</main>
+<script src="../assets/quiz.js?v=1"></script>
+<script src="../assets/otazky.js?v=1"></script>
+<script>Quiz.mount("q",OTAZKY.internet);</script>
+</body>
+</html>

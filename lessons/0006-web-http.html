@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webové technologie a HTTP</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+<style>
+pre.k{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.6;overflow-x:auto;margin:8px 0;font-size:.92rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.pozor{border-left:3px solid var(--warn);background:var(--warn-soft);padding:8px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+@media(max-width:600px){pre.k{white-space:pre-wrap;font-size:.84rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/zit-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="0005-docker.html">← předchozí</a> · <a href="../index.html">Rozcestník</a></nav>
+<header class="lesson">
+<div class="kicker">ZIT · přednáška 7 · web</div>
+<h1>Webové technologie a HTTP</h1>
+<p class="lede">Asi 25 minut. Co se stane po napsání adresy, části URL, HTTP metody a stavové kódy, cookies, HTTPS, API a Web 1.0 až 3.0.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> rozebrat URL, přiřadit stavovému kódu význam, rozlišit GET a POST a vědět, co přinesla HTTP/2 a HTTP/3.</p>
+<h2>1. Co se stane, když napíšu adresu</h2>
+<ol>
+<li><b>URL</b>: prohlížeč adresu rozloží na schéma, host a cestu.</li>
+<li><b>DNS</b>: doména se přeloží na IP adresu (pomůže cache).</li>
+<li><b>Spojení</b>: TCP (HTTP/1.1 a HTTP/2), nebo QUIC nad UDP (HTTP/3).</li>
+<li><b>TLS</b>: ověření certifikátu, dohoda klíčů, šifrovaný kanál.</li>
+<li><b>HTTP</b>: požadavek GET → odpověď se stavovým kódem a HTML.</li>
+<li><b>Vykreslení</b>: prohlížeč zpracuje HTML, stáhne CSS, JS a obrázky.</li>
+</ol>
+<p>Jedna stránka = desítky až stovky HTTP požadavků.</p>
+
+<h2>2. Části URL</h2>
+<pre class="k">https://www.vsb.cz:443/cs/hledat?q=zit&amp;strana=2#vysledky
+schéma  host       port cesta   query               fragment</pre>
+<table>
+<tr><td><b>schéma</b></td><td>protokol: https, http, ftp, mailto</td></tr>
+<tr><td><b>host</b></td><td>doména nebo IP adresa, překládá DNS</td></tr>
+<tr><td><b>port</b></td><td>výchozí <b>80</b> (HTTP) a <b>443</b> (HTTPS), nemusí se psát</td></tr>
+<tr><td><b>cesta</b></td><td>umístění zdroje na serveru</td></tr>
+<tr><td><b>query</b></td><td>parametry <code>klíč=hodnota</code> oddělené <code>&amp;</code></td></tr>
+<tr><td><b>fragment</b></td><td>místo v dokumentu; zpracuje jen prohlížeč, <b>na server se neposílá</b></td></tr>
+</table>
+<p>URL je zvláštní případ <b>URI</b>. Mezera se v URL kóduje jako <code>%20</code>.</p>
+
+<h2>3. Statický a dynamický web</h2>
+<ul>
+<li><b>Statický</b>: soubory se posílají, jak jsou uložené. Rychlý, levný, bezpečný (třeba tenhle web).</li>
+<li><b>Dynamický</b>: obsah vzniká až při požadavku podle uživatele a databáze (e-shop, IS).</li>
+<li><b>Frontend</b> = kód v prohlížeči (HTML, CSS, JS). <b>Backend</b> = kód na serveru (PHP, Node.js, Python, Java, C#, Go) + databáze.</li>
+<li><b>SPA</b> běží v prohlížeči a data stahuje přes API · <b>SSR</b> HTML generuje server při požadavku · <b>SSG</b> stránky se vygenerují předem.</li>
+</ul>
+
+<h2>4. HTTP</h2>
+<ul>
+<li>Protokol <b>požadavek → odpověď</b>; komunikaci <b>vždy zahajuje klient</b>.</li>
+<li><b>Bezestavový</b>: server si mezi požadavky nic nepamatuje. Stav (přihlášení, košík) se řeší <b>cookies</b> nebo tokeny.</li>
+<li>Zpráva = úvodní řádek + hlavičky + prázdný řádek + volitelně tělo. HTTP/1.x je textový, HTTP/2 a 3 binární.</li>
+</ul>
+<pre class="k">GET /cs/studium HTTP/1.1
+Host: www.vsb.cz
+Accept-Language: cs-CZ</pre>
+
+<h2>5. Metody</h2>
+<p><b>Bezpečná</b> = nic na serveru nemění, jen čte. <b>Idempotentní</b> = když ji pošleš vícekrát, výsledek je stejný jako jednou.</p>
+<table>
+<tr><th>Metoda</th><th>Účel</th><th>Bezpečná</th><th>Idempotentní</th></tr>
+<tr><td>GET</td><td>získat zdroj</td><td>ano</td><td>ano</td></tr>
+<tr><td>HEAD</td><td>jako GET, jen hlavičky</td><td>ano</td><td>ano</td></tr>
+<tr><td>POST</td><td>zpracovat data, vytvořit záznam</td><td>ne</td><td><b>ne</b></td></tr>
+<tr><td>PUT</td><td>vytvořit nebo nahradit celý zdroj</td><td>ne</td><td><b>ano</b></td></tr>
+<tr><td>PATCH</td><td>částečná změna</td><td>ne</td><td>ne (obecně)</td></tr>
+<tr><td>DELETE</td><td>smazat</td><td>ne</td><td><b>ano</b></td></tr>
+<tr><td>OPTIONS</td><td>možnosti serveru (CORS)</td><td>ano</td><td>ano</td></tr>
+</table>
+<p>Pomůcka: smažeš záznam 42 dvakrát → pořád je smazaný (idempotentní). Pošleš objednávku dvakrát → máš dvě (POST není).</p>
+<p><b>CORS</b> = pravidlo, jestli odpověď serveru smí číst JavaScript z cizí domény.</p>
+
+<h2>6. GET vs. POST</h2>
+<table>
+<tr><th></th><th>GET</th><th>POST</th></tr>
+<tr><td>Data</td><td>v URL (query string)</td><td>v těle požadavku</td></tr>
+<tr><td>Viditelnost</td><td>adresní řádek, historie, záložky, logy</td><td>nejsou v URL</td></tr>
+<tr><td>Velikost</td><td>omezená délkou URL (jednotky kB)</td><td>prakticky bez omezení</td></tr>
+<tr><td>F5</td><td>bez rizika</td><td>prohlížeč se ptá na opětovné odeslání</td></tr>
+<tr><td>Použití</td><td>vyhledávání, filtry, odkazy</td><td>přihlášení, formuláře, nahrání souborů</td></tr>
+</table>
+<p class="pozor">Data v těle POST <b>nejsou šifrovaná</b>. Bez HTTPS je přečte každý, kdo odposlouchává, stejně snadno jako URL. Šifrování dává jen HTTPS.</p>
+
+<h2>7. Stavové kódy</h2>
+<p>Třídy: <b>1xx</b> informace · <b>2xx</b> úspěch · <b>3xx</b> přesměrování · <b>4xx</b> chyba klienta · <b>5xx</b> chyba serveru.</p>
+<table>
+<tr><td><b>200</b> OK</td><td>vyřízeno</td><td><b>400</b> Bad Request</td><td>chybný požadavek</td></tr>
+<tr><td><b>201</b> Created</td><td>vytvořeno (po POST)</td><td><b>401</b> Unauthorized</td><td>chybí přihlášení</td></tr>
+<tr><td><b>301</b> Moved Permanently</td><td>trvalé přesměrování</td><td><b>403</b> Forbidden</td><td>přihlášen, ale bez oprávnění</td></tr>
+<tr><td><b>302</b> Found</td><td>dočasné přesměrování</td><td><b>404</b> Not Found</td><td>neexistuje</td></tr>
+<tr><td><b>304</b> Not Modified</td><td>beze změny, vezmi z cache</td><td><b>429</b> Too Many Requests</td><td>moc požadavků</td></tr>
+<tr><td><b>500</b> Internal Server Error</td><td>chyba aplikace</td><td><b>503</b> Service Unavailable</td><td>přetížení, údržba</td></tr>
+</table>
+
+<h2>8. Hlavičky a cookies</h2>
+<table>
+<tr><td><code>Host</code></td><td>doména cíle (víc webů na jedné IP), povinná od HTTP/1.1</td></tr>
+<tr><td><code>User-Agent</code></td><td>kdo se ptá (prohlížeč)</td></tr>
+<tr><td><code>Authorization</code></td><td>přihlašovací údaje nebo token</td></tr>
+<tr><td><code>Content-Type</code></td><td>typ obsahu (MIME), např. application/json</td></tr>
+<tr><td><code>Content-Encoding</code></td><td>komprese: gzip, br, zstd</td></tr>
+<tr><td><code>Cache-Control</code>, <code>ETag</code></td><td>pravidla cache a verze zdroje</td></tr>
+<tr><td><code>Location</code></td><td>kam přesměrovat (3xx) nebo nový zdroj (201)</td></tr>
+<tr><td><code>Set-Cookie</code> / <code>Cookie</code></td><td>server cookie pošle / prohlížeč ji posílá zpět</td></tr>
+</table>
+<ul>
+<li>Session cookie zmizí po zavření prohlížeče, perzistentní má <code>Expires</code> / <code>Max-Age</code>.</li>
+<li>First-party = navštívený web, third-party = cizí domény (reklama, sledování).</li>
+<li><b>HttpOnly</b> = JavaScript cookie nepřečte (ochrana před XSS) · <b>Secure</b> = jen přes HTTPS · <b>SameSite</b> = omezí posílání z cizích webů (CSRF).</li>
+<li>Alternativa: token <b>JWT</b> v hlavičce Authorization.</li>
+</ul>
+
+<h2>9. Verze HTTP</h2>
+<table>
+<tr><th>Verze</th><th>Rok</th><th>Co přinesla</th></tr>
+<tr><td>0.9</td><td>1991</td><td>jen GET, jen HTML, bez hlaviček</td></tr>
+<tr><td>1.0</td><td>1996</td><td>hlavičky, stavové kódy, Content-Type</td></tr>
+<tr><td>1.1</td><td>1997</td><td>povinný Host, trvalé spojení (keep-alive), cache; slabina: požadavky postupně</td></tr>
+<tr><td>2</td><td>2015</td><td>binární, <b>multiplexing</b> (víc streamů v jednom TCP), komprese hlaviček <b>HPACK</b>, vychází ze <b>SPDY</b> (Google)</td></tr>
+<tr><td>3</td><td>2022</td><td>nad <b>QUIC a UDP</b>, vestavěné <b>TLS 1.3</b>, ztráta paketu zdrží jen svůj stream, 0-RTT</td></tr>
+</table>
+
+<h2>10. HTTPS a certifikáty</h2>
+<ul>
+<li>HTTPS = HTTP přes TLS, port 443: <b>důvěrnost</b> (šifrování), <b>integrita</b>, <b>autenticita</b> serveru.</li>
+<li>Asymetrická kryptografie slouží jen k dohodě klíče, data šifruje rychlá symetrická šifra <b>AES</b>.</li>
+<li><b>SSL je zakázané</b> (všechny verze), TLS 1.0 a 1.1 také; dnes TLS 1.2 a 1.3.</li>
+<li>Řetězec důvěry: kořenová CA → mezilehlá CA → certifikát serveru.</li>
+<li><b>Let's Encrypt</b> (od 2015): certifikáty zdarma, obnova protokolem ACME. <b>HSTS</b>: web jen přes HTTPS.</li>
+<li>Max. platnost certifikátu: 398 dní → 200 (od 3/2026) → 100 (3/2027) → <b>47 dní</b> (3/2029).</li>
+</ul>
+
+<h2>11. API</h2>
+<ul>
+<li><b>REST</b>: každý zdroj má URL, akci určí metoda, výsledek stavový kód, data v <b>JSON</b>. Např. <code>DELETE /api/rezervace/42</code>.</li>
+<li><b>GraphQL</b>: jedna URL, klient v požadavku napíše, jaká data chce.</li>
+<li><b>WebSocket</b>: trvalé <b>obousměrné</b> spojení (chat, hry).</li>
+<li><b>SSE</b> (Server-Sent Events): server posílá události <b>jedním směrem</b> (notifikace, streamované odpovědi AI).</li>
+<li><b>Webhook</b>: když nastane událost, server sám zavolá URL jiné aplikace.</li>
+</ul>
+
+<h2>12. Web 1.0, 2.0, 3.0</h2>
+<table>
+<tr><th>Web</th><th>Hlavní myšlenka</th></tr>
+<tr><td>1.0 (cca 1991–2004)</td><td>„čti“: statické stránky, obsah dělá majitel webu</td></tr>
+<tr><td>2.0 (od 2004, Tim O'Reilly)</td><td>„čti i piš“: obsah od uživatelů, sociální sítě, wiki, folksonomie (štítky), mashupy, RSS, long tail</td></tr>
+<tr><td>3.0</td><td>dva významy: <b>sémantický web</b> (Tim Berners-Lee, data čitelná pro stroje) a <b>Web3</b> (Gavin Wood 2014, blockchain)</td></tr>
+</table>
+<p>Trendy 2026: AI ve vyhledávání a AI agenti, <b>Core Web Vitals</b> (LCP načtení, INP odezva, CLS stabilita), přístupnost (EAA od 28. 6. 2025, WCAG), PWA, WebAssembly, edge.</p>
+<p>Vyzkoušej: F12 → Network, nebo <code>curl -I</code> (jen hlavičky) a <code>curl -v</code> (celý průběh).</p>
+
+<h2>Procvič</h2>
+<p>Klikni na odpověď, hned uvidíš, jestli je správně a proč.</p>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> přednáška Webové technologie (LMS, ZIT).</p>
+<p><b>Další:</b> <a href="0007-frontend.html">Tvorba webového frontendu</a></p>
+</footer>
+</main>
+<script src="../assets/quiz.js?v=1"></script>
+<script src="../assets/otazky.js?v=1"></script>
+<script>Quiz.mount("q",OTAZKY.web);</script>
+</body>
+</html>

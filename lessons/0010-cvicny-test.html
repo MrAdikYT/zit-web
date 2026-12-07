@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cvičný test ze všech přednášek</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+<style>
+pre.k{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.6;overflow-x:auto;margin:8px 0;font-size:.92rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.pozor{border-left:3px solid var(--warn);background:var(--warn-soft);padding:8px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+@media(max-width:600px){pre.k{white-space:pre-wrap;font-size:.84rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/zit-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="0009-ai.html">← předchozí</a> · <a href="../index.html">Rozcestník</a></nav>
+<header class="lesson">
+<div class="kicker">ZIT · zápočtový test</div>
+<h1>Cvičný test ze všech přednášek</h1>
+<p class="lede">Náhodný výběr otázek ze všech devíti přednášek, odpovědi se pokaždé zamíchají. Zápočtový test dává 10 až 40 bodů.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> zjistit, které přednášky umíš a které si zopakovat.</p>
+<p>Odpovídej bez dívání do lekcí. Kde chybuješ, podívej se na téma (je napsané nad otázkou) a otevři příslušnou lekci z <a href="../index.html">rozcestníku</a>.</p>
+<p><label>Počet otázek: <select id="pocet"><option>20</option><option selected>30</option><option>50</option><option value="999">všechny</option></select></label>
+<button type="button" id="nova" class="home-btn" style="margin-left:8px">Nová sada</button></p>
+<div class="quiz" id="test"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> otázky jsou z lekcí tohoto webu, které vycházejí z přednášek ZIT v LMS.</p>
+</footer>
+</main>
+<script src="../assets/quiz.js?v=1"></script>
+<script src="../assets/otazky.js?v=1"></script>
+<script src="../assets/test.js?v=1"></script>
+</body>
+</html>

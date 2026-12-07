@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typografie, LaTeX a Markdown</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+<style>
+pre.k{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.6;overflow-x:auto;margin:8px 0;font-size:.92rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.pozor{border-left:3px solid var(--warn);background:var(--warn-soft);padding:8px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+@media(max-width:600px){pre.k{white-space:pre-wrap;font-size:.84rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/zit-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="0007-frontend.html">← předchozí</a> · <a href="../index.html">Rozcestník</a></nav>
+<header class="lesson">
+<div class="kicker">ZIT · přednáška 9 · dokumenty</div>
+<h1>Typografie, LaTeX a Markdown</h1>
+<p class="lede">Asi 20 minut. Pojmy typografie, česká pravidla sazby, jak funguje LaTeX a jak se píše Markdown.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> najít typografickou chybu v textu, přečíst kostru LaTeX dokumentu a napsat základní Markdown.</p>
+<h2>1. Typografie a písmo</h2>
+<p><b>Typografie</b> = obor o podobě a uspořádání textu, aby byl čitelný, srozumitelný a hezký. Čitelný řádek má asi <b>60–75 znaků</b>.</p>
+<ul>
+<li><b>Verzálky</b> = velká písmena, <b>minusky</b> = malá, <b>kapitálky</b> = velká písmena ve výšce malých.</li>
+<li><b>Písmová osnova</b> = vodorovné linky (účaří, střední, horní a dolní dotažnice). Tahy jsou <b>vlasové</b> (tenké) a <b>stínové</b> (silné).</li>
+<li><b>Rodina</b> = všechny řezy jednoho písma (Calibri, Calibri Bold…). <b>Řez</b> = varianta: obyčejný, kurzíva, tučný.</li>
+<li><b>Kerning</b> = vyrovnání mezery mezi <b>konkrétní dvojicí</b> znaků (AV, To). <b>Prostrkání (tracking)</b> = rovnoměrná změna mezer v celém úseku.</li>
+</ul>
+
+<h2>2. Míry</h2>
+<table>
+<tr><th>Systém</th><th>Bod</th><th>Poznámka</th></tr>
+<tr><td><b>Didotův</b></td><td>0,376 mm</td><td>Evropa, 18. stol.; 12 bodů = 1 <b>cicero</b>; petit 8 b, garmond 10 b</td></tr>
+<tr><td><b>DTP (PostScript)</b></td><td>0,351 mm = <b>1/72 palce</b></td><td>dnešní standard (Word, Adobe, CSS pt); 12 pt = 1 pica</td></tr>
+<tr><td>metrický</td><td>mm, cm</td><td>billboardy, tabule</td></tr>
+</table>
+<ul>
+<li><b>Stupeň písma</b> = velikost v bodech, odpovídá výšce <b>kuželky</b> (tělo kovové litery; digitálně em box), ne výšce znaku.</li>
+<li><b>Proklad</b> = mezera mezi řádky. Řádkování = kuželka + proklad, zápis 11/13 pt.</li>
+<li><b>Čtverčík (em)</b> = čtverec o hraně rovné stupni písma. Půlčtverčík (en) určuje délku pomlčky.</li>
+<li>V LaTeXu je <code>pt</code> angloamerický bod (1/72,27 palce), DTP bod je <code>bp</code>.</li>
+</ul>
+
+<h2>3. Druhy písma</h2>
+<table>
+<tr><th>Druh</th><th>Kam</th><th>Příklady</th></tr>
+<tr><td><b>Patkové</b> (antikva)</td><td>dlouhé texty, knihy, tisk</td><td>Times New Roman, Cambria, Latin Modern</td></tr>
+<tr><td><b>Bezpatkové</b> (grotesk)</td><td>obrazovka, prezentace, nadpisy</td><td>Calibri, Arial, Inter</td></tr>
+<tr><td><b>Neproporcionální</b></td><td>kód, příkazy; všechny znaky stejně široké</td><td>Courier New, Consolas</td></tr>
+</table>
+<p>Zásady: nejvýš <b>dvě rodiny</b> v dokumentu, písmo s českými znaky, vyznačovat <b>řezem</b>, ne podtržením a barvami.</p>
+
+<h2>4. Sazba</h2>
+<ul>
+<li>Zarovnání: do bloku, na praporek (vlevo/vpravo), na střed.</li>
+<li><b>Parchanty</b> = osamocené řádky: <b>sirotek</b> (první řádek odstavce na konci stránky), <b>vdova</b> (poslední řádek na začátku další).</li>
+<li><b>Jednopísmenné předložky a spojky</b> (k, s, v, z, o, u, a, i) nesmí zůstat na konci řádku → <b>nezlomitelná mezera</b>.</li>
+<li><b>Řeky</b> = mezery na sousedních řádcích splývají do svislých cestiček.</li>
+</ul>
+
+<h2>5. Česká pravidla</h2>
+<table>
+<tr><th>Jev</th><th>Správně</th><th>Špatně</th></tr>
+<tr><td>Uvozovky</td><td>„text“ (dole 99, nahoře 66)</td><td>"text", “text”</td></tr>
+<tr><td>Rozsah, vsuvka</td><td>10–15 let; věta – vsuvka – věta (<b>pomlčka</b>)</td><td>10-15 let (spojovník)</td></tr>
+<tr><td>Číslo a jednotka</td><td>5 kg, 20 °C, 20 %</td><td>5kg, 20°C, 20%</td></tr>
+<tr><td>Velká čísla</td><td>1 000 000; 3,14</td><td>1.000.000; 3.14</td></tr>
+<tr><td>Datum</td><td>20. 11. 2026</td><td>20.11.2026</td></tr>
+<tr><td>Výpustka</td><td>… (jeden znak)</td><td>... (tři tečky)</td></tr>
+</table>
+<p>Pozor: <b>20%</b> bez mezery znamená „dvacetiprocentní“. Spojovník (-) patří jen dovnitř slov: česko-anglický.</p>
+<table>
+<tr><th>Znak</th><th>Word</th><th>LaTeX</th><th>HTML</th></tr>
+<tr><td>nezlomitelná mezera</td><td>Ctrl+Shift+mezerník</td><td><code>~</code></td><td><code>&amp;nbsp;</code></td></tr>
+<tr><td>pomlčka –</td><td>Ctrl + − (numerická)</td><td><code>--</code></td><td><code>&amp;ndash;</code></td></tr>
+<tr><td>dlouhá pomlčka —</td><td>Ctrl+Alt + −</td><td><code>---</code></td><td><code>&amp;mdash;</code></td></tr>
+<tr><td>uvozovky</td><td>automaticky</td><td><code>\uv{…}</code></td><td>„ “</td></tr>
+<tr><td>výpustka …</td><td>Ctrl+Alt+.</td><td><code>\dots</code></td><td><code>&amp;hellip;</code></td></tr>
+</table>
+
+<h2>6. Kompozice</h2>
+<ul>
+<li><b>Zlatý řez</b>: poměr φ ≈ <b>1,618</b> (asi 62 : 38). Fibonacciho posloupnost.</li>
+<li><b>Pravidlo třetin</b>: zjednodušená mřížka 3 × 3.</li>
+<li><b>Optický střed</b> leží <b>výš</b> než geometrický.</li>
+<li><b>Sazební obrazec</b> = plocha se sazbou. Klasicky je <b>dolní okraj největší</b> a vnitřní (u hřbetu) nejmenší.</li>
+</ul>
+
+<h2>7. Tři přístupy k dokumentům</h2>
+<table>
+<tr><th>Přístup</th><th>Nástroje</th><th>Plus / mínus</th></tr>
+<tr><td><b>WYSIWYG</b></td><td>Word, LibreOffice, Google Docs</td><td>výsledek hned vidět / obsah se míchá s formátováním</td></tr>
+<tr><td><b>Značkovací jazyky</b></td><td>LaTeX, Typst, Markdown</td><td>obsah odděleně od vzhledu, verzování v Gitu / nutná syntaxe a překlad</td></tr>
+<tr><td><b>DTP</b></td><td>InDesign, Affinity, Scribus</td><td>plná kontrola grafiky / ruční práce</td></tr>
+</table>
+
+<h2>8. LaTeX</h2>
+<ul>
+<li><b>TeX</b>: Donald <b>Knuth</b>, 1978. <b>LaTeX</b>: Leslie <b>Lamport</b>, 1984 (nadstavba, makra).</li>
+<li>Standard pro odborné texty a závěrečné práce. Výborná matematika, číslování, křížové odkazy, citace. Balíčky na <b>CTAN</b>.</li>
+<li>Postup: <code>.tex</code> → <b>lualatex</b> (nebo pdflatex) → <b>biber</b> (citace) → znovu lualatex → PDF. Opakování automatizuje <b>latexmk</b>; Overleaf to dělá sám.</li>
+</ul>
+<pre class="k">\documentclass[12pt,a4paper]{article}     ← preambule
+\usepackage[czech]{babel}
+\title{Technická zpráva}
+\begin{document}                          ← tělo
+\maketitle
+\tableofcontents
+\section{Úvod}
+Text s~citací~\cite{knuth1984}.
+\printbibliography
+\end{document}</pre>
+<ul>
+<li>Příkaz: <code>\jmeno[volitelné]{povinné}</code>. Prostředí: <code>\begin{…} … \end{…}</code>.</li>
+<li><code>~</code> = nezlomitelná mezera, <code>%</code> = komentář.</li>
+<li><code>\label</code> + <code>\ref</code> = čísla obrázků a tabulek doplní LaTeX sám.</li>
+<li><code>figure</code>, <code>table</code> jsou <b>plovoucí</b>; <code>[htbp]</code> = preference umístění. Popisek <b>tabulky nad</b> tabulkou, <b>obrázku pod</b> obrázkem.</li>
+<li>Matematika: <code>$E = mc^2$</code> v textu, <code>equation</code> číslovaná rovnice, <code>\[ … \]</code> nečíslovaná, <code>\eqref</code> odkaz.</li>
+<li>Citace: záznam v <code>.bib</code> (<code>@book{knuth1984, …}</code>), v textu <code>\cite{knuth1984}</code>, styl <b>ČSN ISO 690</b> (iso-numeric). Správa: Zotero, Citace PRO.</li>
+<li>Software: TeX Live, MiKTeX, editory TeXstudio, VS Code + LaTeX Workshop, online <b>Overleaf</b>. Převodník <b>Pandoc</b>.</li>
+<li><b>Typst</b> (2023, Rust): moderní alternativa, syntaxe blízká Markdownu, překlad v milisekundách.</li>
+</ul>
+
+<h2>9. Citační etika</h2>
+<ul>
+<li>Přímá citace přesně a v uvozovkách, parafráze vlastními slovy, obojí <b>se zdrojem</b>.</li>
+<li><b>Plagiát</b> = převzetí textu, obrázku, kódu i myšlenky bez zdroje, i přeložené nebo přeformulované.</li>
+<li>Výstup AI není ověřený zdroj, AI si umí vymyslet i citaci.</li>
+</ul>
+
+<h2>10. Markdown</h2>
+<p>Lehký značkovací jazyk, soubory <code>.md</code>. Autoři <b>John Gruber a Aaron Swartz, 2004</b>. Dialekty: CommonMark, <b>GFM</b> (GitHub, tabulky a úkoly).</p>
+<pre class="k"># Nadpis 1           ## Nadpis 2
+**tučně**   *kurzíva*   `kód`
+- odrážka            1. číslovaný
+[text odkazu](https://example.com)
+![alt text](obrazky/graf.png)
+&gt; citace
+| A | B |
+|---|---|</pre>
+<ul>
+<li>Obrázek = odkaz s <b>vykřičníkem</b>. Velikost základní Markdown neumí (HTML <code>&lt;img width&gt;</code>).</li>
+<li>Použití: README, dokumentace, wiki, poznámky, Jupyter, Discord a <b>komunikace s AI</b> (AGENTS.md, CLAUDE.md). V Markdownu je typicky několikrát méně tokenů než v HTML.</li>
+<li>VS Code: náhled Ctrl+K, V.</li>
+</ul>
+<table>
+<tr><th></th><th>Word</th><th>LaTeX</th><th>Markdown</th></tr>
+<tr><td>Naučit se</td><td>snadno</td><td>náročnější</td><td>za pár minut</td></tr>
+<tr><td>Kontrola sazby</td><td>střední</td><td>velmi vysoká</td><td>nízká</td></tr>
+<tr><td>Matematika, citace</td><td>omezeně</td><td>výborně</td><td>základně</td></tr>
+<tr><td>Git</td><td>obtížné</td><td>výborné</td><td>výborné</td></tr>
+</table>
+
+<h2>Procvič</h2>
+<p>Klikni na odpověď, hned uvidíš, jestli je správně a proč.</p>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> přednáška Typografie, LaTeX a Markdown (LMS, ZIT).</p>
+<p><b>Další:</b> <a href="0009-ai.html">Umělá inteligence a AI nástroje</a></p>
+</footer>
+</main>
+<script src="../assets/quiz.js?v=1"></script>
+<script src="../assets/otazky.js?v=1"></script>
+<script>Quiz.mount("q",OTAZKY.typo);</script>
+</body>
+</html>
