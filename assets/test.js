@@ -12,7 +12,7 @@
   }
   function start(){
     const sel=document.getElementById('pocet');
-    const n=sel?parseInt(sel.value,10):30;
+    const n=sel?parseInt(sel.value,10):40;
     Quiz.mount('test',sada(n));
   }
   window.ZitTest={start};
